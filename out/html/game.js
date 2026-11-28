@@ -616,7 +616,7 @@ window.updateSidebar = function() {
       dendryUI.dendryEngine._runActions(scene.onDisplay);
   }
 
-  if (window.statusTab === 'status' || window.statusTab === 'status.politics') {
+  if (window.statusTab === 'status' || window.statusTab === 'status.politics' || window.statusTab === 'status.paramilitaries') {
       var Q = dendryUI.dendryEngine.state.qualities;
       var qualitiesEl = document.getElementById('qualities');
       var paragraphs = qualitiesEl.querySelectorAll('p');
@@ -668,6 +668,10 @@ window.updateSidebar = function() {
       attachPortrait(Q.president, 'President:', 'president-row', 'status-portrait');
       attachPortrait(Q.chancellor, 'Chancellor:', 'chancellor-row', 'chancellor-portrait');
       attachPortrait(Q.spd_party_leader, 'SPD Leadership:', 'spdleader-row', 'spdleader-portrait');
+      attachPortrait(Q.rb_leader, 'Reichsbanner Leadership:', 'spdleader-row', 'spdleader-portrait');
+      attachPortrait(Q.rfb_leader, 'RFB Leadership:', 'spdleader-row', 'spdleader-portrait');
+      attachPortrait(Q.sh_leader, 'Stahlhelm Leadership:', 'spdleader-row', 'spdleader-portrait');
+      attachPortrait(Q.sa_leader, 'SA Leadership:', 'spdleader-row', 'spdleader-portrait');
       Array.prototype.forEach.call(qualitiesEl.querySelectorAll('.partyleader-row'), function(row) {
     if (row.querySelector('img.spdleader-portrait')) { return; }
     var parts = row.textContent.split('Leadership:');

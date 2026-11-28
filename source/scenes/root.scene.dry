@@ -224,6 +224,11 @@ Q.spd_prussia = 1;
 // Options: spd, z, dnvp, papen, nsdap
 Q.prussian_government = "SPD";
 
+Q.rb_leader = "Hörsing";
+Q.rfb_leader = "Leow";
+Q.sh_leader = "Seldte";
+Q.sa_leader = "Pfeffer";
+
 // The array of forces - paramilitary groups
 // Number of members in 1928 (in thousands)
 // Reichsbanner, stahlhelm, SA, rotfrontkämpferbund

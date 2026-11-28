@@ -462,11 +462,15 @@ Street Violence: [+ strife: strife +]
 
 [+ rb_militancy : militancy +] Militarization
 
+Reichsbanner Leadership: [+ rb_leader +]
+
 <hr>
 
 {!<span class="tooltip-text" title="The RFB (Rotfrontkämpferbund) is a communist group associated with the KPD.">RFB</span>!} Strength: [+ rfb_strength_2 +] thousand
 
 [+ rfb_militancy : militancy +] Militarization
+
+RFB Leadership: [+ rfb_leader +]
 
 <hr>
 
@@ -474,11 +478,15 @@ Street Violence: [+ strife: strife +]
 
 [+ sh_militancy : militancy +] Militarization
 
+Stahlhelm Leadership: [+ sh_leader +]
+
 <hr>
 
 {!<span class="tooltip-text" title="The SA (Sturmabteilung) is the Nazi paramilitary.">SA</span>!} Strength: [+ sa_strength_2 +] thousand
 
 [+ sa_militancy : militancy +] Militarization
+
+SA Leadership: [+ sa_leader +]
 
 <hr>
 = Official military/paramilitaries
@@ -495,6 +503,24 @@ Prussian police loyalty: [+ prussian_police_loyalty : loyalty +]
 Interior police: [+ interior_police_strength +]
 
 Interior police loyalty: [+ interior_police_loyalty : loyalty +]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 @polls
 on-display: {!
