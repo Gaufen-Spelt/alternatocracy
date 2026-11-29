@@ -606,8 +606,29 @@ ul.choices li.unavailable {
 }
 
 ul.choices li .subtitle details {
-  display: inline-block;   /* or width: fit-content; */
+  display: inline-block;
+  margin-top: 0.4em;
+  padding: 0.3em 0.7em;
+  border: 1px solid #b9a98a;      /* brighter border */
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  font-style: normal;
+}
+
+ul.choices li .subtitle details[open] {
+  display: block;                  /* full width when expanded */
+  border-color: #d8c9a8;
+}
+
+ul.choices li .subtitle details summary {
   cursor: pointer;
+  font-style: italic;
+}
+
+ul.choices li .subtitle details p {
+  margin: 0.5em 0 0.2em;
+  padding-top: 0.5em;
+  border-top: 1px solid rgba(185, 169, 138, 0.5);  /* divider under summary */
 }
 
 ul.choices li:hover {
