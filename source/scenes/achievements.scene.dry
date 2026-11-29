@@ -1,7 +1,7 @@
 title: Achievements
 tags: endings
 new-page: true
-
+ 
 {!<div class="ach-nav">
   <button type="button" class="ach-nav-btn is-active" aria-current="page" data-ach-goto="achievements">Base game</button>
   <button type="button" class="ach-nav-btn" data-ach-goto="mod_achievements">Mod</button>
