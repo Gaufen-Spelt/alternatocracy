@@ -458,7 +458,7 @@ SA: [+ sa_control +]%
 
 Street Violence: [+ strife: strife +]
 
-{!<span class="tooltip-text" title="The Reichsbanner Schwarz-Rot-Gold is a popular organization for defending democracy, mostly affiliated with the SPD.">Reichsbanner</span>!} Strength: [+ rb_strength_2 +] thousand
+Reichsbanner has [+ rb_strength_2 +] thousand members
 
 [+ rb_militancy : militancy +] Militarization
 
@@ -466,7 +466,7 @@ Reichsbanner Leadership: [+ rb_leader +]
 
 <hr>
 
-{!<span class="tooltip-text" title="The RFB (Rotfrontkämpferbund) is a communist group associated with the KPD.">RFB</span>!} Strength: [+ rfb_strength_2 +] thousand
+RFB has [+ rfb_strength_2 +] thousand members
 
 [+ rfb_militancy : militancy +] Militarization
 
@@ -474,7 +474,7 @@ RFB Leadership: [+ rfb_leader +]
 
 <hr>
 
-{!<span class="tooltip-text" title="The Stahlhelm is a right-wing organization of war veterans associated with the DNVP.">Stahlhelm</span>!} Strength: [+ sh_strength_2 +] thousand
+Stahlhelm has [+ sh_strength_2 +] thousand members
 
 [+ sh_militancy : militancy +] Militarization
 
@@ -482,7 +482,7 @@ Stahlhelm Leadership: [+ sh_leader +]
 
 <hr>
 
-{!<span class="tooltip-text" title="The SA (Sturmabteilung) is the Nazi paramilitary.">SA</span>!} Strength: [+ sa_strength_2 +] thousand
+SA has [+ sa_strength_2 +] thousand members
 
 [+ sa_militancy : militancy +] Militarization
 
