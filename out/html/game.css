@@ -58,10 +58,17 @@ body {
   --unavailable-bg-color: rgba(0, 0, 0, 0.1);
   --unavailable-color:    #999;
   --tab-bg-color:         #dedede;
-  --tab-color:            #ddd;
+  --tab-color:            #c9c9bb;   /* was #ddd: now visibly distinct from the tab bar */
   --tab-hover-color:      #ececec;
   --card-border-color:    #ccc;
   --card-bg-color:        #ddd;
+
+  /* Theme-aware helpers */
+  --heading-shadow:       rgba(255,255,255,0.75) 2px 2px 2px, rgba(0,0,0,0.1) -1px -1px 2px;
+  --double-border-color:  #888;
+  --choice-border:        #876;
+  --details-border:       #8a8a96;   /* neutral slate instead of beige */
+  --details-border-open:  #6c6c7a;
 
   font-family: "Crimson Text", Georgia, serif;
   background-color: var(--bg-color);
@@ -81,18 +88,26 @@ body.dark-mode {
   --text-color:           #efefef;
   --link-color:           #ff8080;
   --link-hover-color:     rgba(255, 255, 255, 0.06);
+  --unavailable-bg-color: rgba(255, 255, 255, 0.08);
+  --unavailable-color:    #aaa;      /* lighter muted text on dark surfaces */
   --tab-bg-color:         #555555;
   --tab-color:            #505050;
-  --tab-hover-color:      #242424;
+  --tab-hover-color:      #3a3a3a;   /* was #242424: matched the active tab */
   --card-border-color:    #4c4c4c;
   --card-bg-color:        #3f3f3f;
+
+  --heading-shadow:       rgba(0,0,0,0.6) 1px 1px 2px;   /* no white halo */
+  --double-border-color:  #888;
+  --choice-border:        #a08a78;
+  --details-border:       #9a9aaa;
+  --details-border-open:  #babac8;
 }
 
 body.dark-mode #content,
 body.dark-mode .stats-box {
   border-style: double;
   border-width: 4px;
-  border-color: #888;
+  border-color: var(--double-border-color);
 }
 
 
@@ -133,7 +148,7 @@ body.focus-mode-expanded #content {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  transition: width 0.5s ease-in-out; /* Adjusted to 0.5s for a smoother slow fit */
+  transition: width 0.5s ease-in-out;
 }
 
 
@@ -204,7 +219,7 @@ body.focus-mode-expanded #content {
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 40px);
-  overflow-y: hidden;   /* changed from auto — let #qualities own the scroll */
+  overflow-y: hidden;   /* let #qualities own the scroll */
   overflow-x: hidden;
   /* Override the float from the original .tools.left */
   float: none !important;
@@ -216,7 +231,7 @@ body.focus-mode-expanded #content {
 .tools::-webkit-scrollbar-thumb { background: var(--border-color); }
 
 /* Dark mode sidebar borders */
-body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: #888; }
+body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: var(--double-border-color); }
 
 /* =====================================================================
    QUALITIES PANEL (#qualities — single panel in older HTML)
@@ -234,7 +249,7 @@ body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: 
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
-   
+
 #stats_sidebar .tab_container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr));
@@ -277,7 +292,7 @@ body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: 
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  text-shadow: rgba(255,255,255,0.75) 2px 2px 2px, rgba(0,0,0,0.1) -1px -1px 2px;
+  text-shadow: var(--heading-shadow);
   margin: 0.5em 0;
 }
 
@@ -380,7 +395,7 @@ header h2::before {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   text-align: center;
-  text-shadow: rgba(255,255,255,0.75) 2px 2px 2px, rgba(0,0,0,0.1) -1px -1px 2px;
+  text-shadow: var(--heading-shadow);
 }
 
 #bottom_panel p {
@@ -473,7 +488,7 @@ footer a {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  min-height: 0;        
+  min-height: 0;
   border: 1px solid var(--border-color);
   overflow: hidden;
 }
@@ -481,7 +496,7 @@ footer a {
 body.dark-mode .stats-box {
   border-style: double;
   border-width: 4px;
-  border-color: #888;
+  border-color: var(--double-border-color);
 }
 
 .stats-box .tab_container,
@@ -521,7 +536,7 @@ body.dark-mode .stats-box {
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  text-shadow: rgba(255,255,255,0.75) 2px 2px 2px, rgba(0,0,0,0.1) -1px -1px 2px;
+  text-shadow: var(--heading-shadow);
 }
 
 #content h1 { font-size: 1.35em; }
@@ -579,7 +594,7 @@ hr {
    CHOICE LIST
    ===================================================================== */
 ul.choices {
-  border: 2px solid #876;
+  border: 2px solid var(--choice-border);
   padding: 0;
   margin: 0.25em 0 0 0;
   list-style-type: none;
@@ -588,7 +603,7 @@ ul.choices {
 }
 
 ul.choices li {
-  border-bottom: 1px solid #876;
+  border-bottom: 1px solid var(--choice-border);
   padding: 0.5em;
   color: var(--text-color);
   transition: background-color 0.15s ease;
@@ -609,7 +624,7 @@ ul.choices li .subtitle details {
   display: inline-block;
   margin-top: 0.4em;
   padding: 0.3em 0.7em;
-  border: 1px solid #b9a98a;      /* brighter border */
+  border: 1px solid var(--details-border);
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.05);
   font-style: normal;
@@ -617,7 +632,7 @@ ul.choices li .subtitle details {
 
 ul.choices li .subtitle details[open] {
   display: block;                  /* full width when expanded */
-  border-color: #d8c9a8;
+  border-color: var(--details-border-open);
 }
 
 ul.choices li .subtitle details summary {
@@ -628,7 +643,7 @@ ul.choices li .subtitle details summary {
 ul.choices li .subtitle details p {
   margin: 0.5em 0 0.2em;
   padding-top: 0.5em;
-  border-top: 1px solid rgba(185, 169, 138, 0.5);  /* divider under summary */
+  border-top: 1px solid var(--details-border);  /* divider under summary */
 }
 
 ul.choices li:hover {
@@ -952,7 +967,7 @@ a.card:hover .card-tooltip {
 .president-row {
   position: relative;
   padding-right: 90px;
-  min-height: 90px; 
+  min-height: 90px;
 }
 
 .status-portrait {
@@ -1073,6 +1088,13 @@ img {
 /* =====================================================================
    PARTY / PARLIAMENT SEAT COLORS
    ===================================================================== */
+
+/* Base outline so very dark / very bright seats stay readable on both
+   themes. :where() keeps specificity at .seat level, so any party rule
+   below (e.g. .seat.spd) still overrides it. */
+.seat { stroke: rgba(0, 0, 0, 0.35); stroke-width: 0.75px; }
+:where(body.dark-mode) .seat { stroke: rgba(255, 255, 255, 0.4); }
+
 .seat.kpd   { fill: #8B0000; }
 .seat.spd   { fill: #E3000F; stroke: var(--border-color); stroke-width: 1.5px; }
 .seat.ddp   { fill: #DCCA4A; }
@@ -1080,57 +1102,56 @@ img {
 .seat.bvp   { fill: #69A2BE; }
 .seat.dvp   { fill: #D5AC27; }
 .seat.other { fill: #909090; }
-.seat.dnvp  { fill: #3F7BC1; }
+.seat.dnvp  { fill: #3868B0; }   /* nudged away from the govt_affairs card blue */
 .seat.nsdap { fill: #954B00; }
 .seat.sapd  { fill: #C40000; }
-.seat.srpd { fill: #7A3E9D; }                      
-body.srpd-sd .seat.srpd { fill: #E8707E; }       
-body.srpd-vsrpd .seat.srpd { fill: #B04A8F; }     
+.seat.srpd { fill: #FF6B6B; }                  /* duplicate #7A3E9D rule removed (it was overridden anyway) */
+body.srpd-sd .seat.srpd { fill: #E8707E; }
+body.srpd-vsrpd .seat.srpd { fill: #B04A8F; }
 .seat.wp    { fill: #363636; }
 .seat.cnblp  { fill: #5D4E37; }
-.seat.csrp  { fill: #FFCCFF; }
+.seat.csrp  { fill: #E9A8E0; }   /* softened from #FFCCFF */
 .seat.dsbp  { fill: #7A9DB5; }
 .seat.vrp   { fill: #69413C; }
 .seat.csvd  { fill: #5E76FF; }
-.seat.srpd  { fill: #FF6B6B; }
-.seat.bb    { fill: #36FF64; }
+.seat.bb    { fill: #4CCB6B; }   /* softened from #36FF64 */
 .seat.dhp   { fill: #518A60; }
 .seat.aspd  { fill: #B22222; }
 .seat.hl    { fill: #2E8B57; }
 .seat.sl    { fill: #005B96; }
-.seat.kpo   { fill: #990000; }
 .seat.vnr   { fill: #4B5320; }
 .seat.dvfp  { fill: #7A5C12; }
 .seat.kvp   { fill: #6699FF; }
-.seat.lb    { fill: #6B0000; }
 .seat.rdp   { fill: #B8B000; }
 .seat.cvp   { fill: #1A1A1A; }
 .seat.sls   { fill: #4A7C59; }
 .seat.dtsp  { fill: #3B1A00; }
 .seat.dbp  { fill: #03A331; }
-.seat.dlp   { fill: #F7FF05; }
+.seat.dlp   { fill: #E8DF4A; }   /* softened from #F7FF05 */
 .seat.dnf   { fill: #000F70; }
 .seat.kapd   { fill: #5C0000; }
 .seat.faud   { fill: #1C1C1C; }
 .seat.rlb   { fill: #4A5D23; }
 .seat.gsrn { fill: #701705; }
 .seat.pp { fill: #FF9696; }
-.seat.uspd { fill: #C40000; }
+.seat.uspd { fill: #D63A3A; }    /* was identical to .seat.sapd */
 
 
 /* ── Austrian Nationalrat ── */
-.seat.sdapo       { fill: #C0392B; }                          /* SDAPÖ — Social Democrats, red */
-.seat.kpo         { fill: #8B0000; }                          /* KPÖ — Communists, dark red (replaces .seat.kpoe) */
-.seat.cs          { fill: #2E4F9E; }                          /* Christian Socials, deep blue */
-.seat.gdvp        { fill: #1A6B4A; }                          /* Greater German People's Party, dark green */
-.seat.lb          { fill: #8B6914; }                          /* Landbund, agrarian brown */
-.seat.heimatblock { fill: #7D3C98; }                          /* Heimatblock, dark purple */
-.seat.jewish      { fill: #D4AF37; }                          /* Jewish List, gold */
-.seat.dnsap       { fill: #2C2C2C; }                          /* DNSAP, near-black */
+.seat.sdapo       { fill: #C0392B; }   /* SDAPÖ — Social Democrats, red */
+.seat.kpo         { fill: #A01616; }   /* KPÖ — Communists, dark red (separated from .seat.kpd) */
+.seat.cs          { fill: #2E4F9E; }   /* Christian Socials, deep blue */
+.seat.gdvp        { fill: #1A6B4A; }   /* Greater German People's Party, dark green */
+.seat.lb          { fill: #8B6914; }   /* Landbund, agrarian brown */
+.seat.heimatblock { fill: #7D3C98; }   /* Heimatblock, dark purple */
+.seat.jewish      { fill: #D4AF37; }   /* Jewish List, gold */
+.seat.dnsap       { fill: #2C2C2C; }   /* DNSAP, near-black */
 
 
 
-/* NOW FOR ELECTION COLORS
+/* =====================================================================
+   ELECTION COLORS
+   ===================================================================== */
 
 /* Election table row tinting */
 tr.row-far-left { background-color: rgba(120, 0, 0, 0.14); }
@@ -1143,6 +1164,7 @@ tr.row-neutral  { background-color: rgba(120, 120, 120, 0.08); }
 tr.row-spd { border: 2px solid #E3000F; }
 
 /* Election table rows — dark mode */
+body.dark-mode tr.row-far-left  { background-color: rgba(160, 20,  20,  0.22); }
 body.dark-mode tr.row-left      { background-color: rgba(180, 30,  30,  0.15); }
 body.dark-mode tr.row-center    { background-color: rgba(180, 180, 50,  0.12); }
 body.dark-mode tr.row-liberal   { background-color: rgba(50,  130, 190, 0.12); }
@@ -1199,10 +1221,9 @@ body.dark-mode tr.row-neutral   { background-color: rgba(120, 120, 120, 0.10); }
   #content { font-size: 1em; }
   #bottom_panel { font-size: 0.95em; }
 
-   ul.decks, ul.hand, ul.pinned-cards {
+  ul.decks, ul.hand, ul.pinned-cards {
     grid-template-columns: repeat(3, 1fr);
-   }
-   
+  }
 }
 
 @media screen and (max-width: 560px) {
@@ -1237,37 +1258,6 @@ body.dark-mode tr.row-neutral   { background-color: rgba(120, 120, 120, 0.10); }
 
   .card-tooltip { left: auto; top: 100%; width: 90vw; max-width: 300px; }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* =====================================================================
@@ -1499,7 +1489,7 @@ body.dark-mode tr.row-neutral   { background-color: rgba(120, 120, 120, 0.10); }
   line-height: 1;
   opacity: 0.5;
 }
-.mp-playlist-remove:hover { opacity: 1; color: #c00; }
+.mp-playlist-remove:hover { opacity: 1; color: var(--link-color); }
 
 /* Import + clear row */
 .mp-import-row {
@@ -1542,43 +1532,9 @@ body.dark-mode tr.row-neutral   { background-color: rgba(120, 120, 120, 0.10); }
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* =====================================================================
+   SAVE / LOAD OVERLAY
+   ===================================================================== */
 .save_overlay_top {
   max-width: min(92vw, 640px);
 }
@@ -1691,12 +1647,6 @@ body.dark-mode tr.row-neutral   { background-color: rgba(120, 120, 120, 0.10); }
 }
 
 
-
-
-
-
-
-
 /* =====================================================================
    FOCUS ICONS (national focuses row)
    ===================================================================== */
@@ -1759,7 +1709,7 @@ body.dark-mode tr.row-neutral   { background-color: rgba(120, 120, 120, 0.10); }
 body.dark-mode .focus-tooltip {
   border-style: double;
   border-width: 4px;
-  border-color: #888;
+  border-color: var(--double-border-color);
 }
 .focus-item:hover .focus-tooltip,
 .focus-item:focus .focus-tooltip { visibility: visible; }
@@ -1780,58 +1730,9 @@ body.dark-mode .focus-tooltip {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* =====================================================================
+   LEADERSHIP BOARD
+   ===================================================================== */
 .leadership-board {
   display: flex;
   flex-direction: column;
