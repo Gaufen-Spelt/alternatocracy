@@ -605,6 +605,11 @@ ul.choices li.unavailable {
   cursor: default !important;
 }
 
+ul.choices li .subtitle details {
+  display: inline-block;   /* or width: fit-content; */
+  cursor: pointer;
+}
+
 ul.choices li:hover {
   background-color: var(--link-hover-color);
   cursor: pointer;
