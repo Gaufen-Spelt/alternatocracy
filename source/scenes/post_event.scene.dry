@@ -462,49 +462,56 @@ function applyYearlyShifts() {
     if (Q.year == 1928) {
         if (Q.dnvp_in_government == 1) {
             Q.rural_dnvp -= 5/12;
-            Q.rural_other += 5/12;
+            Q.rural_wp += 5/12;                                   
             if (Q.dbp_empowered) Q.rural_dbp += 2/12;
-            if (Q.dbp_empowered) Q.rural_other -= 2/12;
+            if (Q.dbp_empowered) Q.rural_other -= 2/12;              
         }
         if (Q.dbp_empowered) Q.rural_dbp += 4/12;
         if (Q.dbp_empowered) Q.old_middle_dbp += 1/12;
         if (Q.dbp_empowered) Q.rural_ddp -= 2/12;
         if (Q.landvolkbewegung && !Q.urban_plan) Q.rural_farmers_nsdap += 6/12
-        if (Q.landvolkbewegung) Q.rural_farmers_other += 8/12;
+        if (Q.landvolkbewegung) Q.rural_farmers_wp += 5/12;       
+        if (Q.landvolkbewegung) Q.rural_farmers_vrp += 3/12;      
         if (Q.landvolkbewegung) Q.rural_agri_spd += 1/12;
         if (Q.cnblp_formed) Q.rural_cnblp += 3/12;
-        if (Q.cnblp_formed) Q.rural_other -= 1/12;
+        if (Q.cnblp_formed) Q.rural_other -= 1/12;                   
         if (Q.landvolkbewegung && Q.cnblp_formed) Q.rural_cnblp += 4/12;
         if (Q.landvolkbewegung && Q.cnblp_formed) Q.rural_agri_cnblp -= 4/12;
         Q.rural_dbp += 1/12;
         Q.workers_z -= 1/12;
-        if (!Q.urban_plan) Q.workers_nsdap -= 3/12;
+        if (!Q.urban_plan) Q.workers_youth_nsdap -= 3/12;         
         if (Q.urban_plan) Q.workers_youth_nsdap += 6/12;
         if (Q.urban_plan) Q.old_middle_nsdap -= 3/12;
-        if (Q.urban_plan) Q.workers_nsdap += 1/12;
+        if (Q.urban_plan) Q.workers_prime_nsdap += 1/12;   
         Q.catholics_nsdap -= 3/12;
         Q.rural_dnvp -= 6/12;
         Q.old_middle_dnvp -= 8/12;
         Q.new_middle_dnvp -= 6/12;
-        Q.old_middle_other += 9/12;
-        Q.new_middle_other += 9/12;
+        Q.old_middle_wp += 6/12;                                 
+        Q.old_middle_vrp += 3/12;                                 
+        Q.new_middle_wp += 5/12;                                 
+        Q.new_middle_vrp += 4/12;                                
         Q.old_middle_dvp -= 8/12;
         Q.new_middle_dvp -= 12/12;
         Q.old_middle_ddp -= 6/12;
         Q.new_middle_ddp -= 4/12;
-        Q.workers_kpd += 2/12;
-        Q.workers_spd += 2/12;
+        Q.workers_youth_kpd += 4/12;                              
+        Q.workers_prime_spd += 3/12;                              
+        Q.workers_pensioners_spd += 3/12;                         
         Q.unemployed_kpd += 4/12;
     }
 
     if (Q.year == 1929) {
+        Q.catholics_nsdap += (1.5/12) * s;
+        Q.catholics_z     += (1/12) * s;
+        Q.catholics_bvp   += (0.5/12) * s;
         Q.unemployed += 1/12;
         Q.inflation -= 0.5/12;
         Q.sa_strength += 20/12;
         Q.sh_strength += 40/12;
 
-        Q.new_middle_nsdap += (7.5/12) * s;
-        Q.old_middle_nsdap += (7.5/12) * s;
+        Q.new_middle_nsdap += (4/12) * s;
+        Q.old_middle_nsdap += (4/12) * s;
         Q.new_middle_ddp -= (3.75/12) * s;
         Q.new_middle_dvp -= (3.75/12) * s;
         Q.workers_kpd += (3.75/12) * s;
@@ -512,9 +519,12 @@ function applyYearlyShifts() {
         Q.sh_strength += (45/12) * s;
         Q.rural_dnvp -= (11.25/12) * s;
         Q.rural_nsdap += (7.5/12) * s;
-        Q.unemployed_nsdap += (13.5/12) * s;
+        Q.unemployed_nsdap += (10/12) * s;
 
     } else if (Q.year == 1930) {
+        Q.catholics_nsdap += (1.5/12) * s;
+        Q.catholics_z     += (1/12) * s;
+        Q.catholics_bvp   += (0.5/12) * s;
 
         Q.rural_nsdap += (7.5/12) * s;
         Q.rural_dnvp -= (11.25/12) * s;
@@ -524,12 +534,15 @@ function applyYearlyShifts() {
         Q.old_middle_ddp -= (4.5/12) * s;
         Q.new_middle_nsdap += (7.5/12) * s;
         Q.old_middle_nsdap += (7.5/12) * s;
-        Q.new_middle_other -= (6/12) * s;
-        Q.old_middle_other -= (3/12) * s;
+        Q.new_middle_wp -= (4/12) * s;                            
+        Q.new_middle_vrp -= (2/12) * s;                           
+        Q.old_middle_wp -= (6/12) * s;                            
+        Q.old_middle_vrp -= (3/12) * s;                           
         Q.unemployed_nsdap += (6/12) * s;
-        Q.old_middle_other -= 6/12 * s;
-        Q.rural_other -= 6/12 * s;
-        Q.unemployed_other -= 3/12 * s;
+        Q.rural_wp -= (4/12) * s;                                 
+        Q.rural_vrp -= (2/12) * s;                               
+        Q.unemployed_wp -= (2/12) * s;                            
+        Q.unemployed_vrp -= (1/12) * s;                           
 
         Q.workers_z += 1/12;
         Q.old_middle_z += 2/12;
@@ -538,14 +551,19 @@ function applyYearlyShifts() {
         if (!Q.works_program) {
             Q.rural_nsdap += (2.25/12) * s;
             Q.old_middle_nsdap += (3.75/12) * s;
-            Q.workers_nsdap += (1/12) * s;
-            Q.workers_other += (3.75/12) * s;
-            Q.workers_kpd += (1.5/12) * s;
+            Q.workers_youth_nsdap += (2/12) * s;                  
+            Q.workers_pensioners_vrp += (6/12) * s;               
+            Q.workers_youth_kpd += (3/12) * s;                    
         }
         Q.sa_strength += (75/12) * s;
         Q.sh_strength += (75/12) * s;
 
     } else if (Q.year == 1931) {
+        Q.catholics_nsdap += (1.5/12) * s;
+        Q.catholics_z     += (1/12) * s;
+        Q.catholics_bvp   += (0.5/12) * s;
+
+
         Q.catholics_z += 2/12;
         Q.sa_militancy += 0.1/12;
 
@@ -557,7 +575,7 @@ function applyYearlyShifts() {
         Q.sa_strength += (37.5/12) * s;
         Q.sh_strength += (37.5/12) * s;
         Q.old_middle_nsdap += (7.5/12) * s;
-        Q.rural_other -= (3.75/12) * s;
+        Q.rural_wp -= (3.75/12) * s;                              
         Q.rural_nsdap += (6.75/12) * s;
 
         if (!Q.works_program) {
@@ -567,12 +585,13 @@ function applyYearlyShifts() {
             Q.workers -= (3/12) * s;
             Q.unemployed_nsdap += (5.25/12) * s;
             Q.unemployed_kpd += (1.5/12) * s;
-            Q.rural_other -= (9/12) * s;
+            Q.rural_wp -= (6/12) * s;                             
+            Q.rural_vrp -= (3/12) * s;                            
             Q.rural_nsdap += (9/12) * s;
             Q.new_middle_nsdap += (9/12) * s;
             Q.old_middle_nsdap += (9/12) * s;
-            Q.workers_nsdap += (1.5/12) * s;
-            Q.workers_kpd += (3/12) * s;
+            Q.workers_youth_nsdap += (3/12) * s;                  
+            Q.workers_youth_kpd += (5/12) * s;                    
             Q.sa_strength += (75/12) * s;
             Q.sh_strength += (37.5/12) * s;
         } else if (Q.unemployed > 15) {
@@ -586,8 +605,16 @@ function applyYearlyShifts() {
         }
 
     } else if (Q.year == 1932) {
-        Q.old_middle_other -= (5.25/12) * s;
-        Q.rural_other -= (5.25/12) * s;
+
+        Q.catholics_nsdap += (1.5/12) * s;
+        Q.catholics_z     += (1/12) * s;
+        Q.catholics_bvp   += (0.5/12) * s;
+
+
+        Q.old_middle_wp -= (3.5/12) * s;                         
+        Q.old_middle_vrp -= (1.75/12) * s;                        
+        Q.rural_wp -= (3.5/12) * s;                             
+        Q.rural_vrp -= (1.75/12) * s;                            
         Q.old_middle_nsdap += (5.25/12) * s;
         Q.rural_nsdap += (5.25/12) * s;
         Q.unemployed_nsdap += (3/12) * s;
@@ -603,8 +630,8 @@ function applyYearlyShifts() {
             Q.old_middle_nsdap += (7.5/12) * s;
             Q.unemployed_nsdap += (6/12) * s;
             Q.unemployed_kpd += (1.5/12) * s;
-            Q.workers_nsdap += (2.25/12) * s;
-            Q.workers_kpd += (2.25/12) * s;
+            Q.workers_youth_nsdap += (4.5/12) * s;                
+            Q.workers_youth_kpd += (3.5/12) * s;                  
             Q.sa_strength += (150/12) * s;
             Q.new_middle_dnvp += (3/12) * s;
             Q.old_middle_dnvp += (3/12) * s;
@@ -638,11 +665,13 @@ function applyYearlyShifts() {
             Q.old_middle_nsdap += (1.5/12) * s;
             Q.new_middle_nsdap += (1.5/12) * s;
             if (Q.spd_in_government) {
-                Q.workers_spd -= (3/12) * s;
+                Q.workers_prime_spd -= (4/12) * s;                
             }
         }
     }
 }
+
+
 
 // Prevents SPD from keeping its support forever in a prolonged crisis.
 function applyLateCrisisPenalty() {
@@ -673,7 +702,7 @@ function applyNsdapDecay() {
     const target_reabsorption = {
         workers:    { spd: 0.50, kpd: 0.20, other: 0.30 },
         unemployed: { spd: 0.40, kpd: 0.40, other: 0.20 },
-        middle:     { ddp: 0.232, dvp: 0.342, spd: 0.174, other: 0.168, dnvp: 0.084 }, // old/new weighted 42/58
+        middle:     { ddp: 0.232, dvp: 0.342, spd: 0.174, wp: 0.168, dnvp: 0.084 }, // old/new weighted 42/58
         rural:      { dnvp: 0.40, other: 0.40, spd: 0.20 },
         catholics:  { z: 0.80, spd: 0.20 }
     };
@@ -719,7 +748,7 @@ function applyEvents() {
 
         if (Q.dbp_points >= 3) {
             Q.dbp_empowered = 1;
-            Q.rural_dbp += 5;
+            Q.rural_dbp += 3;
             Q.dbp_flavor = 1;
         }
 
@@ -731,11 +760,11 @@ function applyEvents() {
         Q.dbp_ideology = "Liberal Agrarianism";
 
         Q.workers_dbp += 0;
-        Q.new_middle_dbp += 3;
+        Q.new_middle_dbp += 1;
         Q.old_middle_dbp += 1;
         Q.rural_dbp += 3;
         Q.unemployed_dbp += 1;
-        Q.catholics_dbp += 1;
+        Q.catholics_dbp += 0;
 
         Q.dbp_r = Q.old_dbp_r = 0;
         
@@ -756,8 +785,8 @@ function applyEvents() {
 
         Q.workers_cnblp += 0;
         Q.new_middle_cnblp += 0;
-        Q.old_middle_cnblp += 9;
-        Q.rural_cnblp += 18
+        Q.old_middle_cnblp += 2;
+        Q.rural_cnblp += 5;
         Q.unemployed_cnblp += 1;
         Q.catholics_cnblp += 0;
 
