@@ -19,9 +19,9 @@ window.partyColors = {
   'VSRPD': '#B04A8F',
   'SAPD': '#A52A2A',
   'ASPD': '#C30000',
-  'STAHLHELM': '#5B6650',
+  'Stahlhelm': '#5B6650',
   'RFB': '#D9381E',
-  'REICHSBANNER': '#008B8B',
+  'Reichsbanner': '#008B8B',
   'SA': '#6B4423'
 };
 
