@@ -18,30 +18,59 @@ window.partyColors = {
   'SD': '#E8707E',
   'VSRPD': '#B04A8F',
   'SAPD': '#A52A2A',
-  'ASPD': '#C30000'
+  'ASPD': '#C30000',
+  'STAHLHELM': '#5B6650',
+  'RFB': '#D9381E',
+  'REICHSBANNER': '#008B8B',
+  'SA': '#6B4423'
 };
 
 // Tooltip content for each party.
 
 window.partyInfo = {
-  'ASPD': 'Old Social Democratic Party of Germany',
-  'SPD': 'Social Democratic Party of Germany',
-  'DNVP': 'German National People\'s Party',
-  'Zentrum': 'Centre Party',
-  'Z': 'Centre Party',
-  'KPD': 'Communist Party of Germany',
-  'DVP': 'German People\'s Party',
-  'DDP': 'German Democratic Party',
-  'WP': 'Reich Party of the German Middle Class',
-  'BVP': 'Bavarian People\'s Party',
-  'NSDAP': 'National Socialist German Workers\' Party',
-  'DBP': 'German Farmers\' Party (Deutsches Bauernpartei). A center-right agrarian party advocating for rural interests, agricultural protectionism, and cooperation with democratic coalition governments.',
-  'VRP': 'Reich Party for Civil Rights and Deflation',
+  'ASPD': 'Old Social Democratic Party of Germany (Alte Sozialdemokratische Partei Deutschlands). A small right-wing SPD splinter, rooted chiefly in Saxony. Rejects Marxist doctrine in favor of moderate, reformist social democracy and cooperation with bourgeois parties.',
+
+  'SPD': 'Social Democratic Party of Germany. The largest working-class party and the Republic\'s principal pillar. Reformist and parliamentary, it advocates social welfare, labor rights, and the defense of democratic institutions. Core support: industrial workers, trade unions, and urban lower-middle classes.',
+
+  'DNVP': 'German National People\'s Party. The main conservative-nationalist force of the right. Monarchist in sympathy, anti-Versailles, anti-socialist, and protectionist. Supported by landowners, heavy industry, the officer corps, and the Protestant middle class. Hostile to the parliamentary system in its current form.',
+
+  'Zentrum': 'Centre Party. The political voice of German Catholicism. Socially conservative yet pro-labor, federalist, and committed to the Republic. A key coalition partner of nearly every government, drawing support across classes within the Catholic milieu.',
+
+  'Z': 'Centre Party. The political voice of German Catholicism. Socially conservative yet pro-labor, federalist, and committed to the Republic. A key coalition partner of nearly every government, drawing support across classes within the Catholic milieu.',
+
+  'KPD': 'Communist Party of Germany. A revolutionary Marxist-Leninist party aligned with Moscow. Seeks the overthrow of the parliamentary system and the establishment of a Soviet-style republic. Strongest among the unemployed and industrial workers. Hostile to the SPD, which it denounces as a bourgeois ally.',
+
+  'DVP': 'German People\'s Party. A national-liberal party of industry and commerce. Pro-business, nationalist in tone, and pragmatically supportive of the Republic, as exemplified by Stresemann. Support: industrialists, civil servants, and the Protestant bourgeoisie.',
+
+  'DDP': 'German Democratic Party. The main left-liberal party and a founding pillar of the Republic. Defends constitutional democracy, civil liberties, and free-market economics. Supported by urban professionals, intellectuals, and the liberal middle class, though its electorate is steadily eroding.',
+
+  'WP': 'Reich Party of the German Middle Class (Wirtschaftspartei). An interest party of small business owners, artisans, shopkeepers, and homeowners. Opposes high taxation, revaluation burdens, and organized labor. Focused on economic issues, with ideology secondary.',
+
+  'BVP': 'Bavarian People\'s Party. A conservative Catholic regional party. Strongly federalist and particularist, defending Bavarian autonomy against Berlin. Socially traditional and anti-socialist, it sits close to the Centre Party but pursues a more independent line.',
+
+  'NSDAP': 'National Socialist German Workers\' Party. A radical nationalist, antisemitic, and anti-democratic movement. Demands the abolition of Versailles, the destruction of Marxism, and an authoritarian "national community." Mass-mobilizing and paramilitary in method, with support growing among the middle classes, youth, and the economically distressed.',
+
+  'DBP': 'German Farmers\' Party (Deutsche Bauernpartei). A center-right agrarian party advocating for rural interests, agricultural protectionism, and cooperation with democratic coalition governments.',
+
+  'VRP': 'Reich Party for Civil Rights and Revaluation (Reichspartei für Volksrecht und Aufwertung). A right-wing protest party built on the grievances of savers and creditors ruined by the inflation of 1923. Demands full compensation and monetary restitution, and attacks the established parties for failing to deliver it.',
+
   'CNBLP': 'Christian-National Peasants\' and Farmers\' Party (Christlich-Nationale Bauern- und Landvolkpartei). A conservative agrarian party representing rural interests, agricultural protectionism, and opposition to the Republic\'s parliamentary compromises.',
+
   'SRPD': 'Social Republican Party of Germany. A breakaway party of the SPD\'s neorevisionists, committed to the militant defense of the republic.',
+
   'SD': 'Social Party of Germany. A breakaway party of the SPD\'s reformists, favoring gradual reform and governing beyond the working class.',
+
   'VSRPD': 'United Social-Republican Party of Germany. A merger of the reformists and neorevisionists who left the SPD.',
-  'SAPD': 'Socialist Workers\' Party of Germany (Sozialistische Arbeiterpartei Deutschlands). A left-wing socialist centrist party formed by a merger of the Left USPD and right-wing KPD opposition, advocating for a united working-class front against fascism.'
+
+  'SAPD': 'Socialist Workers\' Party of Germany (Sozialistische Arbeiterpartei Deutschlands). A left-wing socialist centrist party formed by a merger of the Left USPD and right-wing KPD opposition, advocating for a united working-class front against fascism.',
+
+  'STAHLHELM': 'Stahlhelm, Bund der Frontsoldaten (Steel Helmet, League of Front-Line Soldiers). The largest paramilitary veterans\' association of the right, founded in 1918. Monarchist, nationalist, and anti-Versailles, it rejects the parliamentary Republic and the "war guilt" lie. Closely aligned with the DNVP and conservative elites. Membership: First World War veterans, officers, and the nationalist Protestant middle class.',
+
+  'RFB': 'Roter Frontkämpferbund (Red Front-Fighters\' League). The paramilitary wing of the KPD, founded in 1924. Uniformed, disciplined, and Moscow-aligned, it fights fascism and "social-fascism" alike and protects Communist rallies. Recruits from the industrial working class and the unemployed. Banned in Prussia and across the Reich after the May Day clashes of 1929.',
+
+  'REICHSBANNER': 'Reichsbanner Schwarz-Rot-Gold (Black-Red-Gold Banner of the Reich). A republican defense league founded in 1924 by the SPD, Centre Party, and DDP. Defends the Weimar constitution and its flag against monarchist and radical threats. Strongly SPD-dominated, with support from trade unionists and republican veterans. Committed to legality, yet prepared for street defense.',
+
+  'SA': 'Sturmabteilung (Storm Detachment). The paramilitary wing of the NSDAP, known as the "Brownshirts." Uniformed, violent, and anti-democratic, it disrupts opposing meetings, brawls with Communists and Reichsbanner men, and terrorizes political opponents. Recruits heavily from the unemployed, youth, and demobilized veterans. Subordinate to Hitler in principle, but restless and prone to internal friction.'
 };
 
 // Tooltip content for political ideologies.
