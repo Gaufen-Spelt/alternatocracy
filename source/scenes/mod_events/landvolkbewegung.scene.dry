@@ -9,3 +9,25 @@ max-visits: 1
 = Agrarian Revolt...
 
 On the January of 28th, farmers of the Northern Germany, driven by ineffectivety of their lobby organizations, debts mounted on them, cheap import and recent winter, Rural People's movement, embracing chiefly the Schleswig-Holstein peasantry, coalesced in a series of mass demonstrations that demanded higher tariffs to protect meat and dairy products, cheaper credit, and a reduction in social welfare payments. As the protests grew in size, so did their radicalism and militancy - by attacking the government officials, Junkers and banks. Rage of farmers has substantially weakened the image of DNVP amongst their main base, who, alongside with RLB, initiated emergency conference to formulate the response to this crisis. Some Rural Leagues, of Thuringia and Hessian ones, more autonomous compared to others, initiated the preparations for separation, driven by their respective protests and assault by Bavarian Farmers Party and Silesian Rural League on their positions.
+
+Despite this being not our affair or at least beneficial for our cause, our Prussian authority fears that such anti republican movement (and especially it's extremist cells) must be contained. Heinrich Kürbis, Chief President of Schleswig-Holstein, decides to:
+
+- @nothing: Nothing Heinrich Kürbis can do here...
+- @suppress: Use prussian police to suppress Landvolkbewegung.
+
+@nothing
+subtitle: This wave is out of our control. {! <details>
+  <summary>Landvolkbewegung's impact</summary>
+  <p>Budget drain. Mass rural support lose amongst wide range of populace.</p>
+</details>
+!}
+on-arrival: rural_dnvp -= 3; rural_farmers_dnvp -= 5; rural_spd -= 0.5; rural_ddp -= 1; rural_dvp -= 1; rural_other += 5; rural_nsdap += 2; nationalism += 6; budget -= 1
+
+Test.
+
+@suppress
+choose-if: prussian_police_loyalty >= 0.70 and resources >= 2
+unavailable-subtitle: [? if prussian_police_loyalty < 0.70: Due to damage caused to us by exposure of chief of Schleswig-Holstein and reactionary tendencies of local police, they won't suppress farmer rallies. ?] [? if resources < 2: We lack sufficient resources to suppress Landvolkbewegung. ?]
+on-arrival: rural_spd -= 3; rural_dnvp -= 1; rural_ddp -= 1; rural -= 0.5; prussian_police_loyalty += 0.5; pro_republic -= 5; rural_nsdap += 3
+
+Test.
