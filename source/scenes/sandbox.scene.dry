@@ -25,6 +25,7 @@ go-to: sandbox_menu
 - @setpath: General JS, paths, States.
 - @timers
 - @t_timers: All timers
+- @css_tool: CSS editor
 - @sandbox_menu: Back
 
 @setpath
@@ -1277,3 +1278,447 @@ Austrian Government: [? if austria_govt = 1: CS and GDVP-LB coalition ?] [? if a
 Reparations progress completed? (maximal 4): [+ reparations_negotiation +]
 
 - @sandbox_menu: Back to menu
+
+
+
+
+
+
+
+
+
+
+@css_tool
+on-display: {!
+if (!window.dendryUI.injectCssTool) {
+    window.dendryUI.injectCssTool = function() {
+        var container = document.getElementById('css-tool');
+        if (!container) return;
+        container.innerHTML = '';
+
+        var STYLE_ID = 'sandbox-css-override';
+        var VARS = ['--bg-color','--border-color','--content-bg-color','--text-color',
+            '--link-color','--link-hover-color','--unavailable-bg-color','--unavailable-color',
+            '--tab-bg-color','--tab-color','--tab-hover-color','--card-border-color',
+            '--card-bg-color','--double-border-color','--choice-border','--details-border',
+            '--details-border-open','--em-color'];
+
+        var inputCss = 'background:#111; color:#0f0; border:1px solid #0f0;' +
+            'padding:6px 10px; font-family:monospace; font-size:13px; outline:none; border-radius:2px;';
+        var btnCss = 'margin:4px 6px 4px 0; background:#0f0; color:#000; border:none;' +
+            'padding:6px 12px; font-family:monospace; font-size:13px; cursor:pointer; border-radius:2px;';
+
+        function el(tag, css, text) {
+            var e = document.createElement(tag);
+            if (css) e.style.cssText = css;
+            if (text) e.textContent = text;
+            return e;
+        }
+        function label(text) {
+            return el('div', 'margin:14px 0 4px 0; font-size:12px; font-weight:bold; text-transform:uppercase;', text);
+        }
+
+        var status = el('p', 'font-size:12px; min-height:16px; word-break:break-all;');
+        function say(ok, msg) {
+            status.style.color = ok ? '#5f5' : '#f55';
+            status.textContent = (ok ? '✓ ' : '✗ ') + msg;
+        }
+
+        function getStyleEl() {
+            var s = document.getElementById(STYLE_ID);
+            if (!s) {
+                s = document.createElement('style');
+                s.id = STYLE_ID;
+                document.head.appendChild(s);
+            }
+            return s;
+        }
+        function appendRule(rule) {
+            getStyleEl().appendChild(document.createTextNode(rule + '\n'));
+        }
+
+        // ── 1. THEME VARIABLES (full color editor) ──
+        container.appendChild(label('1. Theme variable / color'));
+
+        if (!document.getElementById('sandbox-cp-style')) {
+            var cpStyle = document.createElement('style');
+            cpStyle.id = 'sandbox-cp-style';
+            cpStyle.textContent =
+                '.cpk-range{-webkit-appearance:none;appearance:none;height:14px;border-radius:7px;border:1px solid #0f0;outline:none;margin:6px 0;width:100%;}' +
+                '.cpk-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #000;cursor:pointer;}' +
+                '.cpk-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #000;cursor:pointer;}';
+            document.head.appendChild(cpStyle);
+        }
+
+        var CHECK = 'repeating-conic-gradient(#999 0% 25%, #ddd 0% 50%) 0 0 / 12px 12px';
+        function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, isNaN(x) ? lo : x)); }
+        function hex2(n) { var s = Math.round(n).toString(16); return s.length < 2 ? '0' + s : s; }
+
+        // ── color math ──
+        function hsv2rgb(h, s, v) {
+            h = (((h % 360) + 360) % 360) / 60;
+            var i = Math.floor(h), f = h - i, p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f)), r, g, b;
+            switch (i % 6) {
+                case 0: r = v; g = t; b = p; break;
+                case 1: r = q; g = v; b = p; break;
+                case 2: r = p; g = v; b = t; break;
+                case 3: r = p; g = q; b = v; break;
+                case 4: r = t; g = p; b = v; break;
+                default: r = v; g = p; b = q;
+            }
+            return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
+        }
+        function hueOf(r, g, b, mx, d) {
+            var h = 0;
+            if (d) {
+                if (mx === r) h = ((g - b) / d) % 6;
+                else if (mx === g) h = (b - r) / d + 2;
+                else h = (r - g) / d + 4;
+                h *= 60; if (h < 0) h += 360;
+            }
+            return h;
+        }
+        function rgb2hsv(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+            return { h: hueOf(r, g, b, mx, d), s: mx ? d / mx : 0, v: mx };
+        }
+        function rgb2hsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+            var s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+            return { h: Math.round(hueOf(r, g, b, mx, d)), s: Math.round(s * 100), l: Math.round(l * 100) };
+        }
+        function hsl2rgb(h, s, l) {
+            s /= 100; l /= 100; h = ((h % 360) + 360) % 360;
+            var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+            return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255) };
+        }
+        // Any CSS color (hex, rgb(), hsl(), names) -> {r,g,b,a}, or null.
+        function parseColor(str) {
+            var t = document.createElement('span');
+            t.style.color = str;
+            if (!t.style.color) return null;
+            document.body.appendChild(t);
+            var c = getComputedStyle(t).color;
+            document.body.removeChild(t);
+            var m = c.match(/[\d.]+/g);
+            if (!m || m.length < 3) return null;
+            return { r: +m[0], g: +m[1], b: +m[2], a: m.length > 3 ? +m[3] : 1 };
+        }
+
+        // ── state ──
+        var C = { h: 0, s: 0, v: 0, a: 1 };
+        function cssOf() {
+            var c = hsv2rgb(C.h, C.s, C.v);
+            if (C.a >= 1) return '#' + hex2(c.r) + hex2(c.g) + hex2(c.b);
+            return 'rgba(' + c.r + ', ' + c.g + ', ' + c.b + ', ' + (Math.round(C.a * 100) / 100) + ')';
+        }
+
+        // ── UI ──
+        var varSel = el('select', inputCss);
+        VARS.forEach(function(v) {
+            var o = document.createElement('option');
+            o.value = v; o.textContent = v;
+            varSel.appendChild(o);
+        });
+        container.appendChild(varSel);
+
+        var cp = el('div', 'margin-top:8px; padding:8px; border:1px solid #0f0; border-radius:2px; max-width:340px; box-sizing:border-box;');
+        container.appendChild(cp);
+
+        function swatch(w, h) {
+            var o = el('div', 'display:inline-block; width:' + w + 'px; height:' + h + 'px; border:1px solid #0f0; vertical-align:middle; background:' + CHECK + ';');
+            var i = el('div', 'width:100%; height:100%;');
+            o.appendChild(i); o.inner = i;
+            return o;
+        }
+
+        // Current vs New preview
+        var prevRow = el('div', 'display:flex; gap:8px; align-items:center; margin-bottom:8px; font-size:11px; color:#0f0;');
+        var curSw = swatch(70, 34), newSw = swatch(70, 34);
+        var curBox = el('div'); curBox.appendChild(el('div', '', 'Current')); curBox.appendChild(curSw);
+        var newBox = el('div'); newBox.appendChild(el('div', '', 'New')); newBox.appendChild(newSw);
+        var curLabel = el('div', 'flex:1; word-break:break-all; color:#888;');
+        prevRow.appendChild(curBox); prevRow.appendChild(newBox); prevRow.appendChild(curLabel);
+        cp.appendChild(prevRow);
+
+        // Saturation / value square
+        var svc = el('canvas', 'width:100%; height:auto; display:block; cursor:crosshair; touch-action:none; border:1px solid #0f0;');
+        svc.width = 260; svc.height = 150;
+        cp.appendChild(svc);
+
+        // Hue + alpha sliders
+        var hueR = el('input', 'background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);');
+        hueR.type = 'range'; hueR.min = 0; hueR.max = 360; hueR.className = 'cpk-range';
+        var alphaR = el('input');
+        alphaR.type = 'range'; alphaR.min = 0; alphaR.max = 100; alphaR.className = 'cpk-range';
+        cp.appendChild(hueR); cp.appendChild(alphaR);
+
+        // Text / numeric inputs
+        function numIn(min, max, step) {
+            var i = el('input', inputCss + 'width:52px; padding:3px 4px;');
+            i.type = 'number'; i.min = min; i.max = max; i.step = step || 1;
+            return i;
+        }
+        function numRow(names, inputs) {
+            var r = el('div', 'display:flex; gap:6px; margin-top:6px; font-size:11px; color:#0f0; flex-wrap:wrap;');
+            for (var k = 0; k < inputs.length; k++) {
+                var cell = el('div'); cell.appendChild(el('div', '', names[k])); cell.appendChild(inputs[k]); r.appendChild(cell);
+            }
+            return r;
+        }
+        var txt = el('input', inputCss + 'width:100%; box-sizing:border-box; margin-top:6px;');
+        txt.placeholder = '#rrggbb, rgba(...), hsl(...), or a name like tomato';
+        var nr = numIn(0, 255), ng = numIn(0, 255), nb = numIn(0, 255), na = numIn(0, 1, 0.01);
+        var nh = numIn(0, 360), ns = numIn(0, 100), nl = numIn(0, 100);
+        cp.appendChild(txt);
+        cp.appendChild(numRow(['R', 'G', 'B', 'A'], [nr, ng, nb, na]));
+        cp.appendChild(numRow(['H', 'S%', 'L%'], [nh, ns, nl]));
+        var codeOut = el('div', 'font-size:11px; color:#5ff; margin-top:8px; word-break:break-all;');
+        cp.appendChild(codeOut);
+
+        // Controls
+        var ctl = el('div', 'margin-top:8px;');
+        var liveLbl = el('label', 'font-size:12px; color:#0f0; margin-right:8px;');
+        var live = el('input'); live.type = 'checkbox'; live.checked = true;
+        liveLbl.appendChild(live); liveLbl.appendChild(document.createTextNode(' Live apply'));
+        var applyBtn = el('button', btnCss, 'Apply');
+        var revertBtn = el('button', btnCss, 'Revert');
+        ctl.appendChild(liveLbl); ctl.appendChild(applyBtn); ctl.appendChild(revertBtn);
+        if (window.EyeDropper) {
+            var eyeBtn = el('button', btnCss, 'Eyedropper');
+            eyeBtn.addEventListener('click', function() {
+                new window.EyeDropper().open().then(function(res) { setFromCss(res.sRGBHex); }).catch(function() {});
+            });
+            ctl.appendChild(eyeBtn);
+        }
+        cp.appendChild(ctl);
+
+        // Recent colors
+        var recentRow = el('div', 'margin-top:6px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; font-size:11px; color:#888;');
+        cp.appendChild(recentRow);
+        if (!window.dendryUI.cssToolRecent) window.dendryUI.cssToolRecent = [];
+        function pushRecent(c) {
+            var r = window.dendryUI.cssToolRecent;
+            var i = r.indexOf(c); if (i !== -1) r.splice(i, 1);
+            r.unshift(c); if (r.length > 14) r.pop();
+            drawRecent();
+        }
+        function drawRecent() {
+            recentRow.innerHTML = '';
+            var r = window.dendryUI.cssToolRecent;
+            if (!r.length) return;
+            recentRow.appendChild(document.createTextNode('Recent: '));
+            r.forEach(function(c) {
+                var s = swatch(18, 18); s.inner.style.background = c; s.style.cursor = 'pointer'; s.title = c;
+                s.addEventListener('click', function() { setFromCss(c); });
+                recentRow.appendChild(s);
+            });
+        }
+
+        // ── rendering ──
+        function drawSV() {
+            var ctx = svc.getContext('2d'), w = svc.width, h = svc.height;
+            ctx.fillStyle = 'hsl(' + C.h + ',100%,50%)'; ctx.fillRect(0, 0, w, h);
+            var g = ctx.createLinearGradient(0, 0, w, 0);
+            g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+            g = ctx.createLinearGradient(0, 0, 0, h);
+            g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+            var x = C.s * w, y = (1 - C.v) * h;
+            ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.2832); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.beginPath(); ctx.arc(x, y, 7.5, 0, 6.2832); ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke();
+        }
+        function applyColor(silent) {
+            var css = cssOf();
+            document.body.style.setProperty(varSel.value, css);
+            if (!silent) { pushRecent(css); say(true, varSel.value + ' = ' + css + ' (inline on body; overrides light & dark mode)'); }
+        }
+        function render(skip, noApply) {
+            var c = hsv2rgb(C.h, C.s, C.v), hsl = rgb2hsl(c.r, c.g, c.b), css = cssOf();
+            newSw.inner.style.background = 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + C.a + ')';
+            drawSV();
+            hueR.value = C.h;
+            alphaR.value = Math.round(C.a * 100);
+            alphaR.style.background = 'linear-gradient(to right, rgba(' + c.r + ',' + c.g + ',' + c.b + ',0), rgb(' + c.r + ',' + c.g + ',' + c.b + ')), ' + CHECK;
+            var map = [[txt, css], [nr, c.r], [ng, c.g], [nb, c.b], [na, Math.round(C.a * 100) / 100],
+                       [nh, hsl.h], [ns, hsl.s], [nl, hsl.l]];
+            map.forEach(function(p) { if (p[0] !== skip) p[0].value = p[1]; });
+            codeOut.textContent = css + '   rgb(' + c.r + ', ' + c.g + ', ' + c.b + ')   hsl(' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%)';
+            if (!noApply && live.checked) applyColor(true);
+        }
+        function setFromCss(str, skip) {
+            var p = parseColor(str);
+            if (!p) { say(false, 'Not a valid CSS color: ' + str); return false; }
+            var hv = rgb2hsv(p.r, p.g, p.b);
+            if (hv.s > 0 && hv.v > 0) C.h = hv.h;
+            C.s = hv.s; C.v = hv.v; C.a = p.a;
+            render(skip);
+            return true;
+        }
+
+        // ── events ──
+        function svPick(e) {
+            var r = svc.getBoundingClientRect();
+            C.s = clamp((e.clientX - r.left) / r.width, 0, 1);
+            C.v = 1 - clamp((e.clientY - r.top) / r.height, 0, 1);
+            render();
+        }
+        var dragging = false;
+        svc.addEventListener('pointerdown', function(e) { dragging = true; svc.setPointerCapture(e.pointerId); svPick(e); });
+        svc.addEventListener('pointermove', function(e) { if (dragging) svPick(e); });
+        svc.addEventListener('pointerup', function() { if (dragging) { dragging = false; pushRecent(cssOf()); } });
+        hueR.addEventListener('input', function() { C.h = +hueR.value; render(hueR); });
+        alphaR.addEventListener('input', function() { C.a = +alphaR.value / 100; render(alphaR); });
+        txt.addEventListener('input', function() { var p = parseColor(txt.value.trim()); if (p) setFromCss(txt.value.trim(), txt); });
+        txt.addEventListener('keydown', function(e) { if (e.key === 'Enter') applyColor(false); });
+        [nr, ng, nb, na].forEach(function(i) {
+            i.addEventListener('input', function() {
+                var r = clamp(+nr.value, 0, 255), g = clamp(+ng.value, 0, 255), b = clamp(+nb.value, 0, 255);
+                var hv = rgb2hsv(r, g, b);
+                if (hv.s > 0 && hv.v > 0) C.h = hv.h;
+                C.s = hv.s; C.v = hv.v; C.a = clamp(+na.value, 0, 1);
+                render(i);
+            });
+        });
+        [nh, ns, nl].forEach(function(i) {
+            i.addEventListener('input', function() {
+                var h = clamp(+nh.value, 0, 360), s = clamp(+ns.value, 0, 100), l = clamp(+nl.value, 0, 100);
+                var c = hsl2rgb(h, s, l), hv = rgb2hsv(c.r, c.g, c.b);
+                if (s > 0 && hv.v > 0) C.h = h; else if (hv.s > 0) C.h = hv.h;
+                C.s = hv.s; C.v = hv.v;
+                render(i);
+            });
+        });
+        applyBtn.addEventListener('click', function() { applyColor(false); });
+
+        function loadVar() {
+            var rawVal = getComputedStyle(document.body).getPropertyValue(varSel.value).trim();
+            curSw.inner.style.background = rawVal;
+            curLabel.textContent = varSel.value + ': ' + rawVal;
+            if (!setFromCss(rawVal)) {
+                curLabel.textContent += '  (not a plain color; pick one to override)';
+                status.textContent = '';
+            }
+            render(null, true);
+        }
+        var refreshVar = loadVar;
+        varSel.addEventListener('change', loadVar);
+        revertBtn.addEventListener('click', function() {
+            document.body.style.removeProperty(varSel.value);
+            loadVar();
+            say(true, 'Reverted ' + varSel.value + ' to its stylesheet value');
+        });
+        drawRecent();
+        loadVar();
+
+        // ── 2. SELECTOR + PROPERTY ──
+        container.appendChild(label('2. Selector / property / value'));
+        var selIn = el('input', inputCss + 'width:95%; margin-bottom:4px;');
+        selIn.placeholder = 'selector, e.g. #content  or  a.card  or  ul.choices li';
+        var propIn = el('input', inputCss + 'width:40%;');
+        propIn.placeholder = 'property, e.g. font-size';
+        var valIn = el('input', inputCss + 'width:40%; margin-left:6px;');
+        valIn.placeholder = 'value, e.g. 1.3em';
+
+        function applyRule() {
+            var s = selIn.value.trim(), p = propIn.value.trim(), v = valIn.value.trim();
+            if (!s || !p || !v) { say(false, 'Need selector, property and value'); return; }
+            try { document.querySelector(s); } catch (e) { say(false, 'Invalid selector: ' + e.message); return; }
+            var n = document.querySelectorAll(s).length;
+            appendRule(s + ' { ' + p + ': ' + v + ' !important; }');
+            say(true, s + ' { ' + p + ': ' + v + ' } — currently matches ' + n + ' element(s) on this page');
+        }
+        var ruleBtn = el('button', btnCss, 'Apply rule');
+        ruleBtn.addEventListener('click', applyRule);
+        valIn.addEventListener('keydown', function(e) { if (e.key === 'Enter') applyRule(); });
+
+        container.appendChild(selIn);
+        container.appendChild(propIn);
+        container.appendChild(valIn);
+        container.appendChild(el('br'));
+        container.appendChild(ruleBtn);
+
+        // ── 3. RAW CSS ──
+        container.appendChild(label('3. Raw CSS'));
+        var raw = el('textarea', inputCss + 'width:95%; height:110px;');
+        raw.placeholder = '#content { border-radius: 12px; }\nbody.dark-mode a { color: cyan; }\n@keyframes ... also works';
+        var rawBtn = el('button', btnCss, 'Inject CSS');
+        rawBtn.addEventListener('click', function() {
+            var css = raw.value.trim();
+            if (!css) return;
+            appendRule(css);
+            say(true, 'Injected ' + css.length + ' characters of CSS');
+            raw.value = '';
+        });
+        container.appendChild(raw);
+        container.appendChild(el('br'));
+        container.appendChild(rawBtn);
+
+        // ── 4. INSPECTOR ──
+        container.appendChild(label('4. Inspect computed style'));
+        var inspSel = el('input', inputCss + 'width:40%;');
+        inspSel.placeholder = 'selector';
+        var inspProp = el('input', inputCss + 'width:40%; margin-left:6px;');
+        inspProp.placeholder = 'property';
+        var inspBtn = el('button', btnCss, 'Read');
+        inspBtn.addEventListener('click', function() {
+            var node;
+            try { node = document.querySelector(inspSel.value.trim()); }
+            catch (e) { say(false, 'Invalid selector: ' + e.message); return; }
+            if (!node) { say(false, 'No element matches'); return; }
+            var cs = getComputedStyle(node);
+            var p = inspProp.value.trim();
+            say(true, p + ' = ' + (p.indexOf('--') === 0 ? cs.getPropertyValue(p) : cs.getPropertyValue(p)));
+        });
+        container.appendChild(inspSel);
+        container.appendChild(inspProp);
+        container.appendChild(inspBtn);
+
+        // ── 5. QUICK TOGGLES / RESET ──
+        container.appendChild(label('5. Quick actions'));
+        var darkBtn = el('button', btnCss, 'Toggle dark mode');
+        darkBtn.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            refreshVar();
+            say(true, 'dark-mode = ' + document.body.classList.contains('dark-mode'));
+        });
+        var dumpBtn = el('button', btnCss, 'Show injected CSS');
+        dumpBtn.addEventListener('click', function() {
+            var s = document.getElementById(STYLE_ID);
+            say(true, s && s.textContent.trim() ? s.textContent.replace(/\n/g, '  ') : '(no injected rules)');
+        });
+        var resetBtn = el('button', 'margin:4px 6px 4px 0; background:#f55; color:#000; border:none;' +
+            'padding:6px 12px; font-family:monospace; font-size:13px; cursor:pointer; border-radius:2px;',
+            'Reset all');
+        resetBtn.addEventListener('click', function() {
+            var s = document.getElementById(STYLE_ID);
+            if (s) s.parentNode.removeChild(s);
+            VARS.forEach(function(v) { document.body.style.removeProperty(v); });
+            refreshVar();
+            say(true, 'All injected rules and variable overrides removed');
+        });
+        container.appendChild(darkBtn);
+        container.appendChild(dumpBtn);
+        container.appendChild(resetBtn);
+
+        container.appendChild(status);
+    };
+}
+
+window.dendryUI.injectCssTool();
+!}
+title: CSS editor
+
+= Live CSS editor. Change theme variables, style any selector, or inject raw CSS.
+
+{!<div id="css-tool"></div>!}
+
+*Changes live in the page only. They survive scene changes but not a page reload, and they are not stored in saves. Use "Show injected CSS" to copy rules into your stylesheet once you like them.*
+
+- @technical: Back
