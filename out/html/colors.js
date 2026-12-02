@@ -22,7 +22,8 @@ window.partyColors = {
   'Stahlhelm': '#5B6650',
   'RFB': '#D9381E',
   'Reichsbanner': '#008B8B',
-  'SA': '#6B4423'
+  'SA': '#6B4423',
+  'Landvolkbewegung': '#3A3A3A'
 };
 
 // Tooltip content for each party.
@@ -70,7 +71,9 @@ window.partyInfo = {
 
   'Reichsbanner': 'Reichsbanner Schwarz-Rot-Gold (Black-Red-Gold Banner of the Reich). A republican defense league founded in 1924 by the SPD, Centre Party, and DDP. Defends the Weimar constitution and its flag against monarchist and radical threats. Strongly SPD-dominated, with support from trade unionists and republican veterans. Committed to legality, yet prepared for street defense.',
 
-  'SA': 'Sturmabteilung (Storm Detachment). The paramilitary wing of the NSDAP, known as the "Brownshirts." Uniformed, violent, and anti-democratic, it disrupts opposing meetings, brawls with Communists and Reichsbanner men, and terrorizes political opponents. Recruits heavily from the unemployed, youth, and demobilized veterans. Subordinate to Hitler in principle, but restless and prone to internal friction.'
+  'SA': 'Sturmabteilung (Storm Detachment). The paramilitary wing of the NSDAP, known as the "Brownshirts." Uniformed, violent, and anti-democratic, it disrupts opposing meetings, brawls with Communists and Reichsbanner men, and terrorizes political opponents. Recruits heavily from the unemployed, youth, and demobilized veterans. Subordinate to Hitler in principle, but restless and prone to internal friction.',
+
+  'Landvolkbewegung': 'Landvolkbewegung (People\'s Rural Movement). A radical agrarian protest movement centered in Schleswig-Holstein, born of the farm debt crisis and crushing tax and foreclosure burdens. Its black flag with plow and sword marks a break with the parliamentary parties. It favors tax strikes, mass demonstrations, boycotts, and direct action, with some militants turning to bombings against government offices. Support comes from indebted small and middle farmers who feel abandoned by the Republic and by the established agrarian parties.'
 };
 
 // Tooltip content for political ideologies.
