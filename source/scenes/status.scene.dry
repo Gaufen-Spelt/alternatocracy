@@ -267,9 +267,9 @@ var movements = [];
 
 if (Q.landvolkbewegung >= 1) {
     movements.push({
-        name: "Landvolkbewegung (People's Rural Movement)",
-        ideology: Q.landvolkbewegung_ideology || 'Rural radicalism',
-        leader: Q.landvolkbewegung_leader || 'Placeholder'
+        name: "Landvolkbewegung",
+        ideology: Q.landvolkbewegung_ideology || 'Rural Radicalism',
+        leader: Q.landvolkbewegung_leader || 'Heim'
     });
 }
 
@@ -395,7 +395,7 @@ d3.select('#faction-strengths').html(fhtml);
 
 [+ party_ideology_leadership_html +]
 
-[? if movements_html: <hr> <br> [+ movements_html +] ?]
+[? if movements_html: [+ movements_html +] ?]
 
 <hr>
 = Internal Factions
