@@ -96,6 +96,9 @@ Q.nsdap_ideology = "National Socialism";
 Q.srpd_ideology = "Social Republicanism";
 Q.wp_ideology = "Middle-Class Interest Politics";
 Q.vrp_ideology = "Revaluation Populism";
+Q.landvolkbewegung_ideology = "Rural Populism";
+
+Q.landvolkbewegung_leader = "Heim";
 
 Q.bvp_party_leader = "Held";
 Q.bvp_relation = 25;
