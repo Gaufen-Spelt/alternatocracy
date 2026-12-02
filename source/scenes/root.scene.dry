@@ -365,20 +365,20 @@ Q.workers_prime_dnvp = 5;
 Q.workers_prime_nsdap = 1;
 Q.workers_prime_wp = 2.5;
 Q.workers_prime_vrp = 1;
-Q.workers_prime_other = 4.5;
+Q.workers_prime_other = 2;
 
 // ---- Workers: youth (30%) ----
 Q.workers_youth_spd = 40;
-Q.workers_youth_kpd = 30;
+Q.workers_youth_kpd = 33;
 Q.workers_youth_bvp = 1;
 Q.workers_youth_z = 4;
 Q.workers_youth_ddp = 1;
 Q.workers_youth_dvp = 1;
 Q.workers_youth_dnvp = 5;
-Q.workers_youth_nsdap = 4;
+Q.workers_youth_nsdap = 6;
 Q.workers_youth_wp = 1.5;
 Q.workers_youth_vrp = 0.5;
-Q.workers_youth_other = 6;
+Q.workers_youth_other = 1;
 
 // ---- Workers: pensioners (30%) ----
 Q.workers_pensioners_spd = 50;
@@ -390,8 +390,8 @@ Q.workers_pensioners_dvp = 1;
 Q.workers_pensioners_dnvp = 12;
 Q.workers_pensioners_nsdap = 1;
 Q.workers_pensioners_wp = 2;
-Q.workers_pensioners_vrp = 2;
-Q.workers_pensioners_other = 4;
+Q.workers_pensioners_vrp = 4;
+Q.workers_pensioners_other = 2;
 
 // ---- Middle: old (shopkeepers, artisans) ----
 Q.old_middle_spd = 5;
@@ -482,7 +482,7 @@ Q.catholics_dnvp = 6;
 Q.catholics_nsdap = 1;
 Q.catholics_wp = 2;
 Q.catholics_vrp = 1;
-Q.catholics_other = 11;
+Q.catholics_other = 5;
 
 // Parent class values (workers_spd, rural_dnvp, middle_z ...) are derived from the subclasses above.
 for (var c in Q.subclasses) {
