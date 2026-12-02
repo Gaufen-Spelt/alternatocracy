@@ -99,6 +99,7 @@ Q.vrp_ideology = "Revaluation Populism";
 Q.landvolkbewegung_ideology = "Rural Populism";
 
 Q.landvolkbewegung_leader = "Heim";
+Q.german_peasantry = 1;
 
 Q.bvp_party_leader = "Held";
 Q.bvp_relation = 25;
