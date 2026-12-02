@@ -259,6 +259,34 @@ for (var i = 0; i < Q.parties.length; i++) {
     }
 }
 Q.party_ideology_leadership_html = ideologyHtml;
+
+
+
+// ---- Movements (independent of Q.parties) ----
+var movements = [];
+
+if (Q.landvolkbewegung >= 1) {
+    movements.push({
+        name: "Landvolkbewegung (People's Rural Movement)",
+        ideology: Q.landvolkbewegung_ideology || 'Rural radicalism',
+        leader: Q.landvolkbewegung_leader || 'Placeholder'
+    });
+}
+
+// future movements: push more entries here
+
+var movementsHtml = "";
+movements.forEach(function(m) {
+    movementsHtml += m.name + " Ideology: " + m.ideology + "<br>" +
+        '<div class="partyleader-row spdleader-row">' + m.name + " Leadership: " + m.leader + '</div><br>';
+});
+
+Q.movements_count = movements.length;
+Q.movements_html = movements.length
+    ? '<hr><h2>Movements</h2><hr>' + movementsHtml
+    : '';
+
+
 !}
 on-display: {!
 
@@ -366,6 +394,8 @@ d3.select('#faction-strengths').html(fhtml);
 <hr>
 
 [+ party_ideology_leadership_html +]
+
+[? if movements_html: <hr> <br> [+ movements_html +] ?]
 
 <hr>
 = Internal Factions
