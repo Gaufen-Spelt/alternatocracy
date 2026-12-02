@@ -269,7 +269,7 @@ if (Q.german_peasantry >= 1) {
     movements.push({
         name: "Deutsche Bauernschaft",
         ideology: Q.deutsche_bauernschaft_ideology || 'Liberal Agrarianism',
-        leader: Q.landvolkbewegung_leader || 'Fehr'
+        leader: Q.deutsche_bauernschaft_leader || 'Fehr'
     });
 }
 
