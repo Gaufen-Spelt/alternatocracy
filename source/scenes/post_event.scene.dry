@@ -780,7 +780,7 @@ function applyEvents() {
         Q.parties.push('cnblp');
 
         Q.cnblp_name = "CNBLP";
-        Q.cnblp_party_leader = "Hepp";
+        Q.cnblp_party_leader = "Baum";
         Q.cnblp_ideology = "Conservative Agrarianism";
 
         Q.workers_cnblp += 0;
