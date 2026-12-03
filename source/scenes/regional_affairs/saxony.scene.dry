@@ -21,7 +21,7 @@ In the "Red Kingdom" of Saxony, Social Democracy remains deeply fractured. While
 @negotiate_asdp
 choose-if: not spd_left and not spd_centrist and reformist_strength >= 30
 unavailable-subtitle: Our current party line is rejected by the ASPD's reformist leadership.
-on-arrival: aspd_relation += 3; reformist_strength += 3; saxony_timer = 12; pro_republic += 1; month_actions += 1
+on-arrival: aspd_relation += 3; reformist_strength += 3; saxony_timer = 12; pro_republic += 1
 
 We opened discreet talks with Wilhelm Buck and the moderate wing of the ASPD, seeking to bridge the bitter rift opened during the 1926 *Sachsenstreit*.
 
@@ -35,6 +35,6 @@ Our press and speakers relentlessly targeted *Der Volksstaat* and Max Heldt's go
 view-if: year >= 1929 and aspd_relation >= 8 and aspd_merged != 1 and not aspd_leader == "Niekisch"
 choose-if: not spd_left
 unavailable-subtitle: The Saxon SPD left refuses to readmit the expelled deputies.
-on-arrival: aspd_merged = 1; workers_prime_spd += 2; new_middle_spd += 2; old_middle_spd += 1; reformist_strength += 4; left_dissent += 5; saxony_timer = 12; month_actions += 1
+on-arrival: aspd_merged = 1; workers_prime_spd += 2; new_middle_spd += 2; old_middle_spd += 1; reformist_strength += 4; left_dissent += 5; saxony_timer = 12
 
 Exhausted by electoral decline and marginalization within the bourgeois bloc, Wilhelm Buck and the remaining ASPD leadership agreed to dissolve their splinter party and return to the SPD.
