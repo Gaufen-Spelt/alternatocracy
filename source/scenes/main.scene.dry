@@ -8,6 +8,8 @@ window.SidebarAdd()
 window.computePinnedDescription();
 window.updateLeaderImages();
 
+Q.secondary_max_cards = 2;
+
 if (Q.hitler_rubicon >= 1) {
 if (!window.__reactionClockStarted) {
     window.__reactionClockStarted = true;
@@ -126,6 +128,8 @@ on-arrival: {!
 window.SidebarAdd()
 window.computePinnedDescription();
 window.updateLeaderImages();
+
+Q.secondary_max_cards = 3;
 
 if (Q.hitler_rubicon >= 1) {
 if (!window.__reactionClockStarted) {
@@ -264,6 +268,8 @@ window.SidebarAdd()
 window.computePinnedDescription();
 window.updateLeaderImages();
 
+Q.secondary_max_cards = 1;
+
 if (Q.hitler_rubicon >= 1) {
 if (!window.__reactionClockStarted) {
     window.__reactionClockStarted = true;
@@ -396,6 +402,8 @@ on-arrival: {!
 window.SidebarAdd()
 window.computePinnedDescription();
 window.updateLeaderImages();
+
+Q.secondary_max_cards = 2;
 
 if (Q.hitler_rubicon >= 1) {
 if (!window.__reactionClockStarted) {
