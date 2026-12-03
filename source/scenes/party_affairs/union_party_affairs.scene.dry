@@ -5,7 +5,7 @@ new-page: true
 view-if: union_party_affairs_timer <= 0
 card-image: img/labor_party.png
 face-image: img/labor_party.png
-on-arrival: union_party_affairs_timer += 8
+on-arrival: union_party_affairs_timer += 8; month_actions += 1
 
 = Union - party affairs
 
