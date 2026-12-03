@@ -5,14 +5,16 @@ on-arrival: {!
 if (Q.month_actions > 0) {
     Q.month_actions -= 1;
 }
-// return card to hand
+// return card to the exact hand it was played from (main or regional)
 var card = this.state.lastPlayedCard;
 card.image = card.cardImage;
-if (Q.difficulty >= 0) {
-    this.state.currentHands['main'].push(card);
-} else {
-    this.state.currentHands['main.main_easy'].push(card);
+var handKey = this.state.lastPlayedHandKey || (Q.difficulty >= 0 ? 'main' : 'main.main_easy');
+if (!this.state.currentHands[handKey]) {
+    this.state.currentHands[handKey] = [];
 }
+this.state.currentHands[handKey].push(card);
+this.state.lastPlayedHandKey = null;
+
 // reset the timer...
 if (Q[card.id + "_timer"]) {
     Q[card.id + "_timer"] = 0;
