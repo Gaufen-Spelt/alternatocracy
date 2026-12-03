@@ -905,7 +905,6 @@ if (Q.year == 1928 && Q.month >= 2 && Q.strelitz_flavor_1 != 1) {
     if (Q.strelitz_party_r_spd >= 18 && Q.achievement_strelitz != 1) {
         this.achieve('strelitz');
     }
-}
 
     if (Q.year == 1928 && Q.month == 3 && Q.cnblp_formed != 1) {
         ['workers', 'unemployed', 'rural', 'catholics', 'new_middle', 'old_middle'].forEach(group => {
