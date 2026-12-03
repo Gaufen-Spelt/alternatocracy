@@ -27,7 +27,7 @@ We opened discreet talks with Wilhelm Buck and the moderate wing of the ASPD, se
 
 @assault_aspd
 subtitle: ASPD is ridden by opportunists and national socialists.
-on-arrival: workers_spd += 2; workers_other -= 2; aspd_relation -= 7; saxony_timer = 9; left_strength += 3; socialism += 1; month_actions += 1
+on-arrival: workers_spd += 2; workers_other -= 2; aspd_relation -= 7; saxony_timer = 9; left_strength += 3; socialism += 1
 
 Our press and speakers relentlessly targeted *Der Volksstaat* and Max Heldt's government.
 
