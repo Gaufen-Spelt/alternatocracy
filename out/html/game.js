@@ -65,7 +65,7 @@ var main = function(dendryUI) {
     // =====================================================================
 
     ui.dendryEngine.registerHand('regional', {
-      scenes: ['main', 'main_easy', 'main_historical', 'main_hard'],   // or '*'
+      scenes: ['main', 'main.main_easy', 'main.main_historical', 'main.main_hard'],   // short ids are fine ('main.regt' matches 'regt'); or '*'
       decks: ['regt'],
       maxCards: 2,                        // fallback
       maxVar: 'secondary_max_cards',      // set by Q.secondary_max_cards in each main scene
