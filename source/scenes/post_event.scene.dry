@@ -8,6 +8,12 @@ if (Q.srpd_formed) {
     if (Q.srpd_name == "VSRPD") document.body.classList.add('srpd-vsrpd');
 }
 
+// NOTES: IDEOLOGIES: 1 - 6 ARE FAR LEFT
+// 7 - 9 ARE CENTER LEFT
+// 10 - 12 ARE CENTER
+// 13 - 15 ARE CENTER RIGHT
+// 16 - 20 ARE FAR RIGHT
+
 // ============================================================================
 // IDEOLOGY SCORING (first matching pattern wins, so order matters)
 // ============================================================================
@@ -67,6 +73,7 @@ const IDEO_KEYWORDS = [
 
     [/völkisch liberalism/i,                      16],
     [/populist agrarian conservatism/i,           16],
+    [/conservative agrarianism/i,                 16]
     [/agrarian conservatism/i,                    17],
     [/junker reactionism/i,                       19],
 
@@ -770,6 +777,135 @@ function applyEvents() {
         
         Q.election_records.concat(Q.party_support_records).forEach(r => r['dbp'] = 0);
     }
+
+    // ========================================== STRELITZ
+
+if (Q.year == 1928 && Q.month >= 1 && Q.bayernbund_flavor_1 != 1) {
+    Q.bayernbund_flavor_1 = 1;
+    Q.parties.push('dbp');
+    Q.bb_banned = 1;
+}
+
+if (Q.year == 1928 && Q.month >= 2 && Q.strelitz_flavor_1 != 1) {
+    Q.strelitz_flavor_1 = 1;
+
+    var ruralFactor = (Q.landvolkbewegung >= 1 ? 0.1 : 0.25);
+
+    Q.strelitz_spd =
+        (Q.workers_prime_spd * 0.4 +
+         Q.workers_youth_spd * 0.3 +
+         Q.workers_pensioners_spd * 0.3) * 0.8 +
+        (Q.rural_agri_spd * 0.25 + Q.rural_farmers_spd * 0.05);
+
+    Q.strelitz_dnvp =
+        Q.old_middle_dnvp * 0.3 +
+        (Q.rural_landowners_dnvp * 0.45 +
+         Q.rural_farmers_dnvp * 0.35 +
+         Q.rural_agri_dnvp * 0.2) * ruralFactor;
+
+    Q.strelitz_dvp = Q.dvp_votes * 0.1;
+    Q.strelitz_ddp = Q.ddp_votes * 0.5;
+    Q.strelitz_kpd = Q.kpd_votes * 0.1;
+    Q.strelitz_vrp = Q.vrp_votes * 2;
+    Q.strelitz_act = Q.old_middle_other * 4;
+    Q.strelitz_dvfp = Q.old_middle_nsdap * 0.8;
+
+    // --- normalize all strelitz_* values to sum to 100% ---
+    var strelitzKeys = [
+        "strelitz_spd", "strelitz_dnvp", "strelitz_dvp", "strelitz_ddp",
+        "strelitz_kpd", "strelitz_vrp", "strelitz_act", "strelitz_dvfp"
+    ];
+
+    var strelitzLabels = {
+        strelitz_spd:  "SPD",
+        strelitz_dnvp: "DNVP",
+        strelitz_dvp:  "DVP",
+        strelitz_ddp:  "DDP",
+        strelitz_kpd:  "KPD",
+        strelitz_vrp:  "Deflation List",
+        strelitz_act:  "Craft & Trade",
+        strelitz_dvfp: "DVFP"
+    };
+
+    var strelitzTotal = 0;
+    for (var i = 0; i < strelitzKeys.length; i++) {
+        strelitzTotal += Q[strelitzKeys[i]];
+    }
+
+    for (var i = 0; i < strelitzKeys.length; i++) {
+        Q[strelitzKeys[i] + "_pct"] = (Q[strelitzKeys[i]] / strelitzTotal) * 100;
+    }
+
+    // --- redistribute normalized % to 35 seats (largest remainder method) ---
+    var totalSeats = 35;
+    var quotas = {};
+    var remainders = {};
+    var seatsAssigned = 0;
+
+    for (var i = 0; i < strelitzKeys.length; i++) {
+        var key = strelitzKeys[i];
+        var quota = (Q[key + "_pct"] / 100) * totalSeats;
+        var floorSeats = Math.floor(quota);
+        Q[key.replace("strelitz_", "strelitz_party_r_")] = floorSeats;
+        quotas[key] = quota;
+        remainders[key] = quota - floorSeats;
+        seatsAssigned += floorSeats;
+    }
+
+    var leftover = totalSeats - seatsAssigned;
+    var sortedByRemainder = strelitzKeys.slice().sort(function(a, b) {
+        return remainders[b] - remainders[a];
+    });
+
+    for (var i = 0; i < leftover; i++) {
+        var seatKey = sortedByRemainder[i].replace("strelitz_", "strelitz_party_r_");
+        Q[seatKey] += 1;
+    }
+
+    // --- build HTML table ---
+    var rows = [];
+    for (var i = 0; i < strelitzKeys.length; i++) {
+        var key = strelitzKeys[i];
+        var seatKey = key.replace("strelitz_", "strelitz_party_r_");
+        rows.push({
+            label: strelitzLabels[key],
+            pct: Q[key + "_pct"].toFixed(2) + "%",
+            seats: Q[seatKey]
+        });
+    }
+
+    var totalSeatCheck = 0;
+    for (var i = 0; i < rows.length; i++) totalSeatCheck += rows[i].seats;
+
+    var html = [];
+    html.push('<table class="strelitz-table" style="border-collapse:collapse;width:100%;">');
+    html.push('<thead><tr>');
+    html.push('<th style="text-align:left;border-bottom:1px solid #888;padding:2px 8px;">Party</th>');
+    html.push('<th style="text-align:right;border-bottom:1px solid #888;padding:2px 8px;">%</th>');
+    html.push('<th style="text-align:right;border-bottom:1px solid #888;padding:2px 8px;">Seats</th>');
+    html.push('</tr></thead>');
+    html.push('<tbody>');
+    for (var i = 0; i < rows.length; i++) {
+        html.push('<tr>');
+        html.push('<td style="text-align:left;padding:2px 8px;">' + rows[i].label + '</td>');
+        html.push('<td style="text-align:right;padding:2px 8px;">' + rows[i].pct + '</td>');
+        html.push('<td style="text-align:right;padding:2px 8px;">' + rows[i].seats + '</td>');
+        html.push('</tr>');
+    }
+    html.push('</tbody>');
+    html.push('<tfoot><tr>');
+    html.push('<td colspan="3" style="padding:4px 8px;border-top:1px solid #888;font-style:italic;">');
+    html.push('Total seats: ' + totalSeatCheck + ' / ' + totalSeats);
+    html.push('</td>');
+    html.push('</tr></tfoot>');
+    html.push('</table>');
+
+    Q.strelitz_var_string = html.join("");
+
+    if (Q.strelitz_party_r_spd >= 18 && Q.achievement_strelitz != 1) {
+        this.achieve('strelitz');
+    }
+}
 
     if (Q.year == 1928 && Q.month == 3 && Q.cnblp_formed != 1) {
         ['workers', 'unemployed', 'rural', 'catholics', 'new_middle', 'old_middle'].forEach(group => {

@@ -16,6 +16,8 @@ new-page: true
 
 [? if year = 1928 and month = 2 and marx_cabinet_collapsed_1: The Weimar Constitution, in Article 147 paragraph 2, had left the detailed regulation of school law to be "prescribed by state legislation on the basis of a national law", but the law had never been written. Marx's inability to pass one as promised brought down his government. The proposed legislation was intended to guarantee the fundamental equality of interdenominational, confessional and secular schools. The Centre Party, BVP and DNVP were in general agreement with the proposed law, but the DVP had reservations about it. They wanted to secure the primacy of the interdenominational schools and limit the church's voice in determining religious instruction. ?]
 
+[? if year = 1928 and month = 2 and strelitz_flavor_1 = 1: Mecklenburg - Strelitz election proceeded as usual. Results: [+ strelitz_var_string +]. ?]
+
 [? if year = 1928 and month = 2 and marx_cabinet_collapsed_1: When talks collapsed on 15 February 1928, the Centre Party declared the coalition dissolved but agreed to continue work until 1 April on crucial issues such as the budget. ?]
 
 [? if year = 1928 and month = 2 and marx_cabinet_collapsed_1: New Reichstag election will be held on 20 May. ?]
