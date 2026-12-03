@@ -725,7 +725,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             // states
             'saxony',
             // menace events
-            'hunger', 'funds', 'snap_election',
+            'hunger', 'funds', 'snap_election', 'landvolkbewegung',
             // events
             'emergency_cuts', 'unemployment_insurance',
             'sa_ban', 'sh_ban', 'papen_chancellor', 'reaction',
@@ -734,6 +734,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             'understanding_enemy', 'schleichers_schemes',
             'hindenburg_dismissal', 'fundraiser', 'capital_strike', 'business_confidence' ];
 Q.advisor_action_timer = 0;
+Q.landvolkbewegung_timer = 0;
 Q.business_confidence_timer = 0;
 Q.capital_strike_timer = 0;
 Q.saxony_timer = 0;
