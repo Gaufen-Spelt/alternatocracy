@@ -8,7 +8,9 @@ if (Q.month_actions > 0) {
 // return card to the exact hand it was played from (main or regional)
 var card = this.state.lastPlayedCard;
 card.image = card.cardImage;
-var handKey = this.state.lastPlayedHandKey || (Q.difficulty >= 0 ? 'main' : 'main.main_easy');
+var mainKey = Q.difficulty >= 0 ? 'main' : 'main.main_easy';
+var regTags = (this.game.tagLookup && this.game.tagLookup.regional_affairs) || {};
+var handKey = this.state.lastPlayedHandKey || (regTags[card.id] ? mainKey + '::regional' : mainKey);
 if (!this.state.currentHands[handKey]) {
     this.state.currentHands[handKey] = [];
 }
