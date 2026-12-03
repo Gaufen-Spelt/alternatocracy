@@ -60,6 +60,160 @@ var main = function(dendryUI) {
       });
 
 
+    // =====================================================================
+    // SECONDARY HAND
+    // =====================================================================
+
+    // Decks that feed the secondary hand instead of the main hand.
+    var SECONDARY_DECKS = ['regt'];
+
+    function secKey(sceneId) { return sceneId + '::secondary'; }
+
+    // Secondary hand lives in engine state (saved/loaded with the game).
+    function secHand() {
+      var e = ui.dendryEngine;
+      var hands = e.state.currentHands;
+      var key = secKey(e.state.sceneId);
+      if (!hands[key]) { hands[key] = []; }
+      // drop cards no longer viewable (same rule the engine uses for the main hand)
+      var map = {};
+      hands[key].forEach(function(c) { map[c.id] = c; });
+      var ok = e.__filterViewable(map);
+      hands[key] = hands[key].filter(function(c) { return ok[c.id]; });
+      return hands[key];
+    }
+
+    function secMax() {
+      var e = ui.dendryEngine;
+      var n = Number(e.state.qualities.secondary_max_cards);
+      if (isNaN(n) || n < 0) {
+        var scene = game.scenes[e.state.sceneId];
+        n = (scene && scene.maxCards) || 0;
+      }
+      return n;
+    }
+
+    function renderSecondary() {
+      $('#content .secondary-section').remove();
+      var e = ui.dendryEngine;
+      var sid = e.state.sceneId;
+      var scene = game.scenes[sid];
+      if (!scene || !scene.isHand || !(scene.maxCards > 0)) { return; }
+
+      var $anchor = $('#content ul.hand').first();       // the main hand
+      if (!$anchor.length) { return; }
+
+      var decks = (ui._secDecks && ui._secDecks.sceneId === sid) ? ui._secDecks.cards : [];
+      var hand = secHand();
+      var max = secMax();
+      if (!decks.length && !hand.length) { return; }
+
+      var full = hand.length >= max;
+      var $sec = $('<div>').addClass('secondary-section');
+      $sec.append($('<hr>').addClass('ui-divider'));
+
+      // Regional Affairs deck (above the secondary hand)
+      if (decks.length) {
+        $sec.append($('<p>').addClass('deck-description')
+          .text('Regional Affairs - click the deck to draw a card into the regional hand.'));
+        var $decks = $('<ul>').addClass('decks secondary-decks');
+        decks.forEach(function(d) {
+          var $li = $('<li>').addClass('deck');
+          var $a = $('<a>').addClass('card').attr({href: '#', 'card-id': d.id, title: d.title});
+          if (d.image) { $a.append($('<img>').addClass('card-img').attr({src: d.image})); }
+          var sub = full ? 'Regional hand is full.' : d.subtitle;
+          if (sub) { $a.append($('<span>').addClass('card-tooltip').text(sub)); }
+          if (full || !d.canChoose) { $li.addClass('unavailable-card'); }
+          $li.append($a).append($('<span>').addClass('card-caption').text(d.title));
+          $decks.append($li);
+        });
+        $sec.append($decks);
+      }
+
+      // Secondary hand
+      if (max > 0) {
+        $sec.append($('<p>').addClass('hand-description secondary-hand-description')
+          .text('Regional hand - click a card to play.'));
+        var $hand = $('<ul>').addClass('hand secondary-hand');
+        for (var i = 0; i < max; i++) {
+          var $li = $('<li>').addClass('card-in-hand');
+          var card = hand[i];
+          if (card) {
+            var img = e._resolveImage(game.scenes[card.id] && game.scenes[card.id].cardImage);
+            var $a = $('<a>').addClass('card').attr({href: '#', 'card-id': card.id, title: flat(card.title)});
+            if (img) { $a.append($('<img>').addClass('card-img').attr({src: img})); }
+            $li.append($a).append($('<span>').addClass('card-caption').text(flat(card.title)));
+          } else {
+            $li.append($('<div>').addClass('blank-card'));
+          }
+          $hand.append($li);
+        }
+        $sec.append($hand);
+      }
+
+      $anchor.after($sec);
+      window.tagCards();
+    }
+
+    function drawSecondary(deckId) {
+      var e = ui.dendryEngine;
+      var hand = secHand();
+      if (hand.length >= secMax()) { return; }
+      var card = e._drawFromDeck(deckId);
+      if (!card) { return; }
+      e.state.lastDrawnCard = card;
+      card.image = game.scenes[card.id].cardImage;
+      hand.push(card);
+      renderSecondary();
+    }
+
+    function playSecondary(cardId) {
+      var e = ui.dendryEngine;
+      var hand = secHand();
+      for (var i = 0; i < hand.length; i++) {
+        if (hand[i].id == cardId) { hand.splice(i, 1); break; }
+      }
+      e.state.lastPlayedCard = game.scenes[cardId];
+      delete e.choiceCache;
+      e.goToScene(cardId);
+    }
+
+    // Intercept clicks inside the secondary section before the stock handlers.
+    ui.$content[0].addEventListener('click', function(ev) {
+      var a = ev.target.closest && ev.target.closest('.secondary-section a.card');
+      if (!a) { return; }
+      ev.preventDefault();
+      ev.stopPropagation();
+      var $li = $(a).closest('li');
+      if ($li.hasClass('unavailable-card')) { return; }
+      var id = $(a).attr('card-id');
+      if ($li.closest('ul').hasClass('secondary-decks')) { drawSecondary(id); }
+      else { playSecondary(id); }
+    }, true);
+
+    // Split the secondary deck(s) off the normal deck row.
+    var prevDisplayDecks = ui.displayDecks;
+    ui.displayDecks = function(decks) {
+      var sid = ui.dendryEngine.state.sceneId;
+      var sec = decks.filter(function(d) { return SECONDARY_DECKS.indexOf(d.id) >= 0; });
+      var rest = decks.filter(function(d) { return SECONDARY_DECKS.indexOf(d.id) < 0; });
+      ui._secDecks = {sceneId: sid, cards: fixCards(sec)};
+      if (!rest.length) { return null; }
+      return prevDisplayDecks.call(ui, rest);
+    };
+
+    // Draw the secondary section right below the main hand.
+    var prevDisplayHand = ui.displayHand;
+    ui.displayHand = function(hand, maxCards) {
+      $('#content .secondary-section').remove();   // stock code only sees the main .hand
+      var r = prevDisplayHand.call(ui, hand, maxCards);
+      renderSecondary();
+      return r;
+    };
+
+    // ===================== end secondary hand ============================
+
+
     var originalDisplayChoices = ui.displayChoices;
     ui.displayChoices = function(choices) {
       var clean = choices.map(function(c) {
@@ -67,7 +221,7 @@ var main = function(dendryUI) {
         delete copy.image;
         return copy;
       });
-      return originalDisplayChoices.call(ui, clean);
+      return originalDisplayChoices.call(this, clean);
     };
 
 
@@ -102,8 +256,14 @@ var main = function(dendryUI) {
       var viewable = this._compileChoices(deck);
       if (!viewable) { return null; }
 
-      var handCards = this.state.currentHands[this.state.sceneId] || [];
-      var hand = handCards.map(function(c) { return c.id; });
+      // Cards in EITHER hand are excluded from the pool; the seeded roll
+      // uses the length of the hand this deck feeds.
+      var hands = this.state.currentHands;
+      var sid = this.state.sceneId;
+      var primaryCards = hands[sid] || [];
+      var secondaryCards = hands[sid + '::secondary'] || [];
+      var handCards = (SECONDARY_DECKS.indexOf(deckId) >= 0) ? secondaryCards : primaryCards;
+      var hand = primaryCards.concat(secondaryCards).map(function(c) { return c.id; });
       var game = this.game;
       var self = this;
 
@@ -362,14 +522,6 @@ var main = function(dendryUI) {
   };
 
 
-  
-
-
-
-
-
-  
-
   window.change_var = function(variable, amount, min, max) {
     var q = dendryUI.dendryEngine.state.qualities;
     var newVal = (q[variable] || 0) + amount;
@@ -403,11 +555,6 @@ window.SidebarAdd = function() {
 };
 
 
-
-
-
-  
-  
   // This function allows you to modify the text before it's displayed.
   // E.g. wrapping chat-like messages in spans.
   window.displayText = function(text) {
@@ -455,12 +602,6 @@ window.SidebarAdd = function() {
 };
 
 
-
-
-  
-
-
-
   window.scenesWithTag = function(tag) {
   return Object.keys((dendryUI.game.tagLookup || {})[tag] || {});
 };
@@ -489,12 +630,6 @@ window.tagCards = function() {
     if (!tags.length) $li.addClass('tag-other');
   });
 };
-
-
-
-
-
-
 
 
   window.updateLeaderImages = function() {
@@ -566,18 +701,6 @@ window.buildLeadershipBoard = function() {
   window.computePinnedDescription();
 };
 
-
-
-
-
-
-
-
-
-
-  
-
-  
 
   var BOTTOM_PANEL_SCENE = 'news';
 window.newsTab = BOTTOM_PANEL_SCENE;
