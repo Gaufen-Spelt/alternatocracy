@@ -1,4 +1,4 @@
-title: Saxony
+title: Saxonian Affairs
 subtitle: ASPD, Industry and Socialist Stronghold
 tags: regional_affairs
 is-card: true
@@ -9,23 +9,32 @@ view-if: saxony_timer <= 0
 
 = Saxonian affairs 
 
-With Saxonian SPD in critical condition between it's far left unwilling to ever peace out with bourgeoisie and it's right wing splitting into ASPD, we have lost considerable power here. 
+In the "Red Kingdom" of Saxony, Social Democracy remains deeply fractured. While Max Heldt's breakaway ASPD governs alongside bourgeois parties in Dresden, our own state organization is dominated by its uncompromising left wing—leaving us squeezed between Communist agitation in the factories and a hostile middle class.
 
 - @negotiate_asdp: Attempt to negotiate with ASPD.
 - @assault_aspd: Attack ASPD and their policies.
+- @reunify_aspd: Reunify with ASPD.
 - @return: We shall not do anything here.
 - @easy_discard
 - @cancel_advisor_action
 
 @negotiate_asdp
-choose-if: not spd_left and not spd_centrist
-unavailable-subtitle: Our stance is clearly unfavored by ASPD, reformist splinter.
+choose-if: not spd_left and not spd_centrist and reformist_strength >= 30
+unavailable-subtitle: Our current party line is rejected by the ASPD's reformist leadership.
 on-arrival: aspd_relation += 3; reformist_strength += 3; saxony_timer = 12; pro_republic += 1; month_actions += 1
 
-We attempted to negotiate with ASPD.
+We opened discreet talks with Wilhelm Buck and the moderate wing of the ASPD, seeking to bridge the bitter rift opened during the 1926 *Sachsenstreit*.
 
 @assault_aspd
 subtitle: ASPD is ridden by opportunists and national socialists.
 on-arrival: workers_spd += 2; workers_other -= 2; aspd_relation -= 7; saxony_timer = 9; left_strength += 3; socialism += 1; month_actions += 1
 
-We attacked ASPD.
+Our press and speakers relentlessly targeted *Der Volksstaat* and Max Heldt's government.
+
+@reunify_aspd
+view-if: year >= 1929 and aspd_relation >= 8 and aspd_merged != 1 and not aspd_leader == "Niekisch"
+choose-if: not spd_left
+unavailable-subtitle: The Saxon SPD left refuses to readmit the expelled deputies.
+on-arrival: aspd_merged = 1; workers_prime_spd += 2; new_middle_spd += 2; old_middle_spd += 1; reformist_strength += 4; left_dissent += 5; saxony_timer = 12; month_actions += 1
+
+Exhausted by electoral decline and marginalization within the bourgeois bloc, Wilhelm Buck and the remaining ASPD leadership agreed to dissolve their splinter party and return to the SPD.
