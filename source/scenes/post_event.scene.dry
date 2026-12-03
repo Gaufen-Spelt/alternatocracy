@@ -73,7 +73,7 @@ const IDEO_KEYWORDS = [
 
     [/völkisch liberalism/i,                      16],
     [/populist agrarian conservatism/i,           16],
-    [/conservative agrarianism/i,                 16]
+    [/conservative agrarianism/i,                 16],
     [/agrarian conservatism/i,                    17],
     [/junker reactionism/i,                       19],
 
