@@ -1,7 +1,7 @@
 title: Next month
 is-hand: true
 new-page: true
-on-display: {! window.showFocuses(); window.renderSecondaryHand(); !}
+on-display: {! window.showFocuses() !}
 on-arrival: {!
 
 window.SidebarAdd()
@@ -122,7 +122,7 @@ max-cards: 4
 title: Next month
 is-hand: true
 new-page: true
-on-display: {! window.showFocuses(); window.renderSecondaryHand(); !}
+on-display: {! window.showFocuses(); !}
 on-arrival: {!
 
 window.SidebarAdd()
@@ -261,7 +261,7 @@ max-cards: 6
 title: Next month
 is-hand: true
 new-page: true
-on-display: {! window.showFocuses(); window.renderSecondaryHand(); !}
+on-display: {! window.showFocuses(); !}
 on-arrival: {!
 
 window.SidebarAdd()
@@ -396,7 +396,7 @@ max-cards: 2
 title: Next month
 is-hand: true
 new-page: true
-on-display: {! window.showFocuses(); window.renderSecondaryHand(); !}
+on-display: {! window.showFocuses(); !}
 on-arrival: {!
 
 window.SidebarAdd()
