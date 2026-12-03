@@ -61,170 +61,28 @@ var main = function(dendryUI) {
 
 
     // =====================================================================
-    // SECONDARY HAND
+    // EXTRA HANDS - config only; logic lives in engine.js / browser.js
     // =====================================================================
 
-    // Decks that feed the secondary hand instead of the main hand.
-    var SECONDARY_DECKS = ['regt'];
+    ui.dendryEngine.registerHand('regional', {
+      scenes: ['main', 'main_easy', 'main_historical', 'main_hard'],   // or '*'
+      decks: ['regt'],
+      maxCards: 2,                        // fallback
+      maxVar: 'secondary_max_cards',      // set by Q.secondary_max_cards in each main scene
+      handText: 'Regional hand - click a card to play.',
+      deckText: 'Regional Affairs - click the deck to draw a card into the regional hand.',
+      fullText: 'Regional hand is full.'
+    });
 
-    function secKey(sceneId) { return sceneId + '::secondary'; }
-
-    // Secondary hand lives in engine state (saved/loaded with the game).
-    function secHand() {
-      var e = ui.dendryEngine;
-      var hands = e.state.currentHands;
-      var key = secKey(e.state.sceneId);
-      if (!hands[key]) { hands[key] = []; }
-      var map = {};
-      hands[key].forEach(function(c) { map[c.id] = c; });
-      var ok = e.__filterViewable(map);
-      hands[key] = hands[key].filter(function(c) { return ok[c.id]; });
-      return hands[key];
-    }
-
-    function secMax() {
-      var e = ui.dendryEngine;
-      var n = Number(e.state.qualities.secondary_max_cards);
-      if (isNaN(n) || n < 0) {
-        var scene = game.scenes[e.state.sceneId];
-        n = (scene && scene.maxCards) || 0;
-      }
-      return n;
-    }
-
-    // Build (or rebuild) the secondary section directly under the main hand.
-    function buildSecondary() {
-      $('#content .secondary-section').remove();
-      var e = ui.dendryEngine;
-      var scene = game.scenes[e.state.sceneId];
-      if (!scene || !scene.isHand || !(scene.maxCards > 0)) { return; }
-
-      var $anchor = $('#content ul.hand').not('.secondary-hand').first();   // main hand
-      if (!$anchor.length) { return; }
-
-      var hand = secHand();
-      var max = secMax();
-      var full = hand.length >= max;
-
-      // Find the stock-rendered secondary deck(s); keep them hidden in place
-      // and use clones, so we can always rebuild from them.
-      var $sources = [];
-      SECONDARY_DECKS.forEach(function(id) {
-        var $li = $('#content ul.decks').not('.secondary-decks')
-                    .find('li.deck').has('a.card[card-id="' + id + '"]').first();
-        if ($li.length) { $sources.push({id: id, $li: $li}); }
-      });
-      if (!$sources.length && !hand.length) { return; }
-
-      var $sec = $('<div>').addClass('secondary-section');
-      $sec.append($('<hr>').addClass('ui-divider'));
-
-      if ($sources.length) {
-        $sec.append($('<p>').addClass('deck-description')
-          .text('Regional Affairs - click the deck to draw a card into the regional hand.'));
-        var $decks = $('<ul>').addClass('decks secondary-decks');
-        $sources.forEach(function(s) {
-          s.$li.hide().addClass('secondary-source');
-          var $copy = s.$li.clone().show().removeClass('secondary-source unavailable-card');
-          $copy.find('.card-tooltip').remove();
-          var canDraw = !full && !!e._drawFromDeck(s.id);
-          var tip = full ? 'Regional hand is full.' : (canDraw ? '' : 'No cards available from deck.');
-          if (tip) { $copy.find('a.card').append($('<span>').addClass('card-tooltip').text(tip)); }
-          if (!canDraw) { $copy.addClass('unavailable-card'); }
-          $decks.append($copy);
-        });
-        $sec.append($decks);
-
-        // if the stock deck row has nothing visible left, hide it and its caption
-        var $stock = $('#content ul.decks').not('.secondary-decks');
-        if (!$stock.find('li.deck:visible').length) {
-          $stock.hide().prev('p.deck-description').hide();
-        }
-      }
-
-      if (max > 0) {
-        $sec.append($('<p>').addClass('hand-description secondary-hand-description')
-          .text('Regional hand - click a card to play.'));
-        var $hand = $('<ul>').addClass('hand secondary-hand');
-        for (var i = 0; i < max; i++) {
-          var $li = $('<li>').addClass('card-in-hand');
-          var card = hand[i];
-          if (card) {
-            var img = e._resolveImage(game.scenes[card.id] && game.scenes[card.id].cardImage);
-            var $a = $('<a>').addClass('card').attr({href: '#', 'card-id': card.id, title: flat(card.title)});
-            if (img) { $a.append($('<img>').addClass('card-img').attr({src: img})); }
-            $li.append($a).append($('<span>').addClass('card-caption').text(flat(card.title)));
-          } else {
-            $li.append($('<div>').addClass('blank-card'));
-          }
-          $hand.append($li);
-        }
-        $sec.append($hand);
-      }
-
-      $anchor.after($sec);
+    // flatten [+ Q.x +] titles and tag cards, like the other card rows
+    var origExtraHand = ui.displayExtraHand;
+    ui.displayExtraHand = function(name, cfg, decks, hand, max) {
+      var r = origExtraHand.call(ui, name, cfg, fixCards(decks), fixCards(hand), max);
       window.tagCards();
-    }
-
-    function drawSecondary(deckId) {
-      var e = ui.dendryEngine;
-      var hand = secHand();
-      if (hand.length >= secMax()) { return; }
-      var card = e._drawFromDeck(deckId);
-      if (!card) { return; }
-      e.state.lastDrawnCard = card;
-      card.image = game.scenes[card.id].cardImage;
-      hand.push(card);
-      buildSecondary();
-    }
-
-    function playSecondary(cardId) {
-      var e = ui.dendryEngine;
-      var hand = secHand();
-      for (var i = 0; i < hand.length; i++) {
-        if (hand[i].id == cardId) { hand.splice(i, 1); break; }
-      }
-      e.state.lastPlayedCard = game.scenes[cardId];
-      delete e.choiceCache;
-      e.goToScene(cardId);
-    }
-
-    // The one public entry point. Called from on-display in the @main scenes.
-    // on-display runs BEFORE the engine draws decks/hand, so wait one tick.
-    window.renderSecondaryHand = function() {
-      setTimeout(buildSecondary, 0);
+      return r;
     };
 
-    // One-time click wiring (idempotent).
-    if (!window.__secClicksInstalled) {
-      window.__secClicksInstalled = true;
-      var content = ui.$content[0];
-
-      // Clicks inside the secondary section: handle them ourselves.
-      content.addEventListener('click', function(ev) {
-        var a = ev.target.closest && ev.target.closest('.secondary-section a.card');
-        if (!a) { return; }
-        ev.preventDefault();
-        ev.stopPropagation();
-        var $li = $(a).closest('li');
-        if ($li.hasClass('unavailable-card')) { return; }
-        var id = $(a).attr('card-id');
-        if ($li.closest('ul').hasClass('secondary-decks')) { drawSecondary(id); }
-        else { playSecondary(id); }
-      }, true);
-
-      // Clicks on the stock main decks/hand: the stock code redraws '.hand'
-      // (it would also hit our secondary list), so un-class ours first and
-      // rebuild once the stock handler has finished.
-      content.addEventListener('click', function(ev) {
-        var a = ev.target.closest && ev.target.closest('a.card');
-        if (!a || a.closest('.secondary-section')) { return; }
-        if (!a.closest('ul.decks, ul.hand')) { return; }
-        $('#content ul.secondary-hand').removeClass('hand');
-        setTimeout(buildSecondary, 0);
-      }, true);
-    }
-
+    // ===================== end extra hands ===============================
 
 
     var originalDisplayChoices = ui.displayChoices;
@@ -264,19 +122,20 @@ var main = function(dendryUI) {
     }
 
     var engineProto = Object.getPrototypeOf(ui.dendryEngine);
-    engineProto._drawFromDeck = function(deckId) {
+    engineProto._drawFromDeck = function(deckId, handName) {
       var deck = this.game.scenes[deckId];
       var viewable = this._compileChoices(deck);
       if (!viewable) { return null; }
 
-      // Cards in EITHER hand are excluded from the pool; the seeded roll
-      // uses the length of the hand this deck feeds.
-      var hands = this.state.currentHands;
+      // Cards in ANY hand of this scene are excluded from the pool; the seeded
+      // roll uses the length of the hand this deck feeds.
+      if (handName === undefined) { handName = this._handOfDeck(deckId); }
       var sid = this.state.sceneId;
-      var primaryCards = hands[sid] || [];
-      var secondaryCards = hands[sid + '::secondary'] || [];
-      var handCards = (SECONDARY_DECKS.indexOf(deckId) >= 0) ? secondaryCards : primaryCards;
-      var hand = primaryCards.concat(secondaryCards).map(function(c) { return c.id; });
+      var self0 = this;
+      var allCards = (this.state.currentHands[sid] || []).slice();
+      this._handsForScene(sid).forEach(function(n) { allCards = allCards.concat(self0.getHand(n)); });
+      var handCards = handName ? this.getHand(handName) : (this.state.currentHands[sid] || []);
+      var hand = allCards.map(function(c) { return c.id; });
       var game = this.game;
       var self = this;
 
@@ -1014,4 +873,3 @@ window.showFocuses = function () {
     });
     return true;
 };
-
