@@ -1,0 +1,16 @@
+title: Landvolkbewegung Crisis
+subtitle: Rural protests and violence.
+view-if: landvolkbewegung >= 1
+tags: regional_affairs
+is-card: true
+card-image: img/logo/landvolkbewegung.jpg
+new-page: true
+priority: 0
+view-if: landvolkbewegung_timer <= 0
+
+= Landvolkbewegung Crisis
+
+Shi is mad, I guess?
+
+- @return: Back.
+- @easy_discard
