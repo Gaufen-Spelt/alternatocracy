@@ -739,6 +739,18 @@ function applyNsdapDecay() {
 }
 
 function applyEvents() {
+    if (Q.terror_activated) {
+        Q.pro_republic -= 0.2;
+        Q.rural_farmers_dnvp -= 0.1;
+        Q.rural_farmers_ddp -= 0.1;
+        Q.rural_farmers_dvp -= 0.1;
+        Q.rural_farmers_spd -= 0.1;
+        Q.rural_farmers_z -= 0.1;
+        Q.rural_farmers_other += 0.1;
+        Q.rural_farmers_nsdap += 0.1;
+    }
+
+
     if (Q.year == 1928 && Q.month == 2 && Q.dbp_formed != 1) {
         ['workers', 'unemployed', 'rural', 'catholics', 'new_middle', 'old_middle'].forEach(group => {
             Q[group + '_dbp'] = Q[group + '_dbp'] || 0;
