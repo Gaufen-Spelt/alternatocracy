@@ -939,16 +939,18 @@ function applyEvents() {
         Q.election_records.concat(Q.party_support_records).forEach(r => r['cnblp'] = 0);
     }
 
-    if (Q.year == 1928 && Q.month >= 6 && Q.johansen_plan <= 0) {
+    if (Q.year == 1928 && Q.month >= 6 && Q.johansen_plan <= 0 && Q.landvolkbewegung_trigger != 1) {
         Q.landvolkbewegung_leader = "Hamkens";
         Q.Landvolkbewegung_coup = 1;
-    } else {
+        Q.landvolkbewegung_trigger = 1;
+    } else if (Q.year == 1928 && Q.month >= 6 && Q.johansen_plan >= 0 && Q.landvolkbewegung_trigger != 1) {
         Q.Landvolkbewegung_coup = 0;
-        Q.landvolkbewegung_ideology = "Agrarian corporatism";
+        Q.landvolkbewegung_ideology = "Agrarian Corporatism";
         Q.nationalism -= 2;
         Q.rural_farmers_dvp += 3;
         Q.rural_farmers_ddp += 1;
         Q.rural_farmers_nsdap -= 2;
+        Q.landvolkbewegung_trigger = 1;
     }
 
     if (Q.year == 1928 && Q.month >= 9 && Q.Landvolkbewegung_coup >= 1) {
