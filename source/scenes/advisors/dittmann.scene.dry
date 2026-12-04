@@ -1,0 +1,19 @@
+title: Wilhelm Dittmann
+is-pinned-card: true
+tags: advisor, centrist
+card-image: img/portraits/dittmann.jpg
+view-if: dittmann_advisor = 1
+unavailable-subtitle: Will be active in [+ advisor_action_timer +] turns.
+choose-if: advisor_action_timer <= 0
+new-page: true
+#face-image: img/portraits/dittmann.jpg
+
+= Wilhelm Dittmann
+
+Wilhelm Dittmann is member of the Reichstag and one of the founders of USPD.
+
+- @stab: Back in the stab bro
+
+@stab
+
+didi
