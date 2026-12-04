@@ -17,10 +17,29 @@ As with the state police units and the Reichswehr, the internal police tends to 
 - @investigate_corruption: Investigate corruption by big businesses.
 - @investigate_far_right: Investigate illegal activity among the far right.
 - @domestic_enemies: Investigate or ban our domestic enemies.
+- @restart: Restart the inquiry.
 - @deport_hitler
 - @return: Take no action for now.
 - @easy_discard
 - @cancel_advisor_action
+
+@restart
+max-visits: 1
+on-arrival: war_guilt += 1
+
+What is the goal of this tribunal?
+
+- @pure_history: To provide a historical record of the events of the war.
+- @rewrite: To revise the popular German histories and finally put to rest the "stabbed in the back" myth.
+
+@pure_history
+
+The history is being compiled, as it always has been.
+
+@rewrite
+on-arrival: pacifism += 1; nationalism -= 5*(1-dissent); pro_republic += 5*(1-dissent); coup_progress += 1
+
+Destroying the "stabbed in the back" myth, in addition to finally correcting the historical record, would do a great deal to improve our party's reputation. This is why it would be resisted by the military establishment every step of the way.
 
 @loyalty
 view-if: interior_police_loyalty < 1
