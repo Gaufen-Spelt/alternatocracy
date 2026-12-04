@@ -800,6 +800,7 @@ Q.wels_advisor = 1; // Otto Wels
 Q.muller_advisor = 1; // Hermann Müller
 Q.muller_dead = 0;
 Q.hilferding_advisor = 1; // Rudolf Hilferding
+Q.dittmann_advisor = 0; // Wilhelm Dittmann
 
 // left advisors
 Q.sender_advisor = 0; // Toni Sender
