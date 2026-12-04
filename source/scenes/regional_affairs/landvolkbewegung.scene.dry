@@ -43,7 +43,7 @@ subtitle: Claus Heim's squad is actively participating in terrorist attacks.
 view-if: terror_activated
 on-arrival: investigate_landvolkbewegung = 1; prussian_police_loyalty += 0.02
 max-visits: 1
-choose-if: prussian_police_loyalty >= 0.8 or interior_minister_party == SPD
+choose-if: prussian_police_loyalty >= 0.8 or interior_minister_party == "SPD"
 unavailable-subtitle: We must get support of either interior or Prussian police.
 
 Explosives have already damaged county tax offices in Niebüll, Itzehoe, and Lüneburg, with networks tied to former Organisation Consul operatives supplying the charges. Claus Heim's squad is actively participating in crimes against the republic. We must investigate them and eventually crackdown on them.
