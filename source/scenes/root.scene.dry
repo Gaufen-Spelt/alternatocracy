@@ -98,7 +98,7 @@ Q.wp_ideology = "Middle-Class Interest Politics";
 Q.vrp_ideology = "Revaluation Populism";
 Q.landvolkbewegung_ideology = "Rural Populism";
 
-Q.landvolkbewegung_leader = "Johannes";
+Q.landvolkbewegung_leader = "Johansen";
 Q.german_peasantry = 1;
 
 Q.bvp_party_leader = "Held";
