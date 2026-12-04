@@ -1,0 +1,9 @@
+title: Claus Heim's bomb attacks come to the end...
+subtitle: The end of the Landvolkbewegung or...?
+tags: events
+new-page: true
+max-visits: 1
+view-if: (month >= 9 and year >= 1929 and not johansen_plan) or heim_arrested = 1
+on-arrival: landvolkbewegung = 0; nationalism -= 3
+
+= Claus Heim is imprisoned.

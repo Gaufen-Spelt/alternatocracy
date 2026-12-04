@@ -10,14 +10,33 @@ on-arrival: landvolkbewegung_timer += 4
 
 = Landvolkbewegung Crisis
 
-Driven by the crisis in the Schleswig Holstein, farmers have organized under **Landvolkbewegung** movement.
+Driven by the crisis in Schleswig-Holstein, farmers have organized under the **Landvolkbewegung** movement. After post-inflation interest rates tripled, livestock prices dropped, and the Elbe floods ruined marshland harvests in Eiderstedt and Dithmarschen, tens of thousands have rallied behind the black flag with the white plow and red sword. Tax strikes, foreclosure blockades, and open defiance of provincial officials are spreading fast across the northern countryside.
 
+- @bribe_hamkens
+- @arrest_heim
 - @investigation: Launch investigation into Heim's terror attacks.
 - @notprogramm: Issue emergency relief measures (Notprogramm).
 - @johansen: Johansen of DVP is making the move.
 - @suppress: Suppress Landvolkbewegung's rallies and protests.
 - @return: Back.
 - @easy_discard
+
+@bribe_hamkens
+title: Negotiate with Hamkens to split the movement.
+subtitle: Wilhelm Hamkens favors tax strikes over bombs—perhaps we can peel his moderates away from the radical wing.
+view-if: agriculture_minister_party == SPD or agriculture_minister_party == DBP and spd_reformist
+on-arrival: landvolkbewegung_leader = Heim; rural_agri_other -= 5; rural_farmers_other -= 5; nationalism -= 2
+
+Wilhelm Hamkens and his circle of Eiderstedt moderates have agreed to break with the militant faction, pulling back from open confrontation in favor of organized tax resistance and petitions. Still, stripping away the cautious voices leaves Claus Heim and his hardliners in full command of whatever remains of the Landvolkbewegung.
+
+@arrest_heim
+title: Arrest Claus Heim.
+subtitle: Move against the "Farmer General" of St. Annen-Osterfelde and his bomb network.
+view-if: investigate_landvolkbewegung = 1 and (judicial_reform >= 2 or interior_police_loyalty >= 0.5 or prussian_police_loyalty >= 0.9)
+max-visits: 1
+on-arrival: heim_arrested = 1;
+
+Police units are moving in on St. Annen-Osterfelde to arrest Claus Heim alongside his circle of Freikorps and nationalist publicists. Even behind bars, right-wing lawyers like Walter Luetgebrune will no doubt turn his trial in Altona into a spectacle against the Republic, yet the bomb campaign itself has been decapitated.
 
 @investigation
 subtitle: Claus Heim's squad is actively participating in terrorist attacks.
@@ -27,7 +46,7 @@ max-visits: 1
 choose-if: prussian_police_loyalty >= 0.8 or interior_minister_party == SPD
 unavailable-subtitle: We must get support of either interior or Prussian police.
 
-Claus Heim's squad is actively participating in crimes against the republic. We must investigate them and eventually crackdown on them.
+Explosives have already damaged county tax offices in Niebüll, Itzehoe, and Lüneburg, with networks tied to former Organisation Consul operatives supplying the charges. Claus Heim's squad is actively participating in crimes against the republic. We must investigate them and eventually crackdown on them.
 
 @suppress
 subtitle: Our Prussian Police will suppress these antisemitic and populist rallies.
@@ -37,16 +56,16 @@ on-arrival: rural_farmers_spd -= 4; dvp_relation -= 1; rural_agri_spd -= 1; nati
 Q.unemployment_exposure.rural_farmers += 0.1;
 !}
 
-Our police have suppressed the protest of farmers under the black flag. Enough to say, that they are very displeased about this.
+Our police have suppressed the protest of farmers under the black flag, dispersing crowds with truncheons and sabers in towns like Husum and Neumünster while enforcing cattle seizures. Enough to say, that they are very displeased about this—and local merchants now face rural boycotts in retaliation.
 
 @johansen
-subtitle: Johansen, main leader of Landvolkbewegung, is attempting to unify Landbund (representing wealthy, conservative estate owners) and Bauernverein (representing small farmers and cottagers) in order to effective combat peasant radicalism. <br> We are opposed against funding such ideas, however current rising radicalism might energize nationalists; perhaps, we should support his gambit? (-3 resources)
+subtitle: Johannssen, a leading voice in the province, is attempting to unify Landbund (representing wealthy, conservative estate owners) and Bauernverein (representing small farmers and cottagers) in order to effectively combat peasant radicalism. <br> We are opposed against funding such ideas, however current rising radicalism might energize nationalists; perhaps, we should support his gambit? (-3 resources)
 view-if: spd_reformist and year == 1928 and month < 3
 choose-if: resources >= 3
-unavailable-subtitle: We lack enough resources to fund Johansen's plan. (-3 resources)
+unavailable-subtitle: We lack enough resources to fund Johannssen's plan. (-3 resources)
 on-arrival: johansen_plan = 1; resources -= 3; pro_republic += 3; dvp_relation += 0.5; rural_farmers_dvp += 2; rural_agri_spd += 1
 
-Adolf "Hermann Harald" Johansen's idea lies in securing the merger or at least unity between Landbund of conservatives and Bauernverein of liberals, convincing them to unite for the sake of effective representation and lobbying of state, especially in the wake of rural protests. If he were to succeed, according to our strategy, much of **rural fury** should be absorbed and Landvolkbewegung would lose much of it's momentum. This also might backfire against us in case right wing consolidate against us, but immediate threat right now is clear.
+Provincial Governor Dr. Adolf Johannssen's idea lies in securing a merger, or at least working unity, between the conservative Landbund and the smallholder Bauernverein following the massive Rendsburg demonstrations, convincing them to bargain through legal channels rather than street agitation. If he were to succeed, according to our strategy, much of **rural fury** should be absorbed and the Landvolkbewegung would lose much of its momentum. This also might backfire against us in case the right wing consolidates against us, but the immediate threat right now is clear.
 
 @notprogramm
 on-arrival: unemployed -= 0.01; pro_republic += 1; resources -= 2; rural_farmers_spd += 2; notprogramm = 1; {!
@@ -55,7 +74,6 @@ Q.unemployment_exposure.rural_farmers -= 0.02;
 view-if: notprogramm <= 0
 choose-if: resources >= 2
 unavailable-subtitle: We lack enough of resources. (2 resources)
-subtitle: -2 resources.
+subtitle: Emergency credits and food relief for indebted farms (-2 resources).
 
-Despite providing farmers with subsidies and various foods to calm them down, our measures are unsufficient enough.
-
+Despite providing farmers with subsidies, emergency credit lines, and various foods to calm them down, our measures are unsufficient enough. With interest rates still triple pre-war levels and Prussian tax collectors pressing for arrears, local emergency committees continue refusing payments.

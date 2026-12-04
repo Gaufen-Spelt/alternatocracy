@@ -821,29 +821,57 @@ window.showFocuses = function () {
         {
             img: 'img/logo/focus/middle.jpg', name: 'Mittelstand Crisis',
             when: function () { return Q.middle_crisis; },
-            desc: 'Driven by despair and absence of adequate representation by parties of both left and right, the middle class is effectively abandoned, especially with foreign competition and much more efficient competition at home. The old middle is forced to borrow at a high rate and sell at a relatively low rate to feed themselves, while the new middle is facing a crisis of identity and division, despite their more organized and vocal nature.'
+            desc: function () {
+                return 'Driven by despair and absence of adequate representation by parties of both left and right, the middle class is effectively abandoned, especially with foreign competition and much more efficient competition at home. The old middle is forced to borrow at a high rate and sell at a relatively low rate to feed themselves, while the new middle is facing a crisis of identity and division, despite their more organized and vocal nature.';
+            }
         },
         {
             img: 'img/logo/focus/yogo.jpg', name: 'Youth Crisis',
             when: function () { return Q.youth_crisis; },
-            desc: 'With youth being the most neglected by a wide range of parties, young and first-time voters are defecting to special-interest populists or otherwise radical parties, who present no viable option for them beyond protesting against the nature of the Reichstag and republic in general.'
+            desc: function () {
+                return 'With youth being the most neglected by a wide range of parties, young and first-time voters are defecting to special-interest populists or otherwise radical parties, who present no viable option for them beyond protesting against the nature of the Reichstag and republic in general.';
+            }
         },
         {
             img: 'img/logo/focus/landvolkbewegung.jpg', name: 'Rural protests',
             when: function () { return Q.landvolkbewegung; },
-            desc: 'Intensified by the global collapse of prices for grain and insufficient levels of tariffs placed onto imported production, farmers have rallied against their authorities, banks, landowners and are even enacting bombings and boycotts against urbanity. Main driving force behind their radical and uncompromissive behavior is Landvolkbewegung, radical nationalist, anti-republican movement (with grassroots tied to RLB and NSDAP) led by Claus Heim and Wilhelm Hamkens, is especially prominent in Schleswig-Holstein, Pomerania and has caused shockwave beyond East Elbian areas, creating momentum for agrarian forces.'
+            desc: function () {
+                var leader = Q.landvolkbewegung_leader;
+
+                // Moderate
+                if (leader === 'Johansen') {
+                    return 'Intensified by the global collapse of prices for grain and insufficient levels of tariffs placed onto imported production, farmers have taken to the streets against their authorities, banks and landowners. Under the leadership of Johansen, the Landvolkbewegung has favored mass demonstrations, tax strikes and organized boycotts over confrontation, pressing for tariff relief and debt relief through petitions and rallies. Still most prominent in Schleswig-Holstein and Pomerania, the movement has drawn sympathy well beyond East Elbian areas, creating momentum for agrarian forces.';
+                }
+
+                // Default
+                var text = 'Intensified by the global collapse of prices for grain and insufficient levels of tariffs placed onto imported production, farmers have rallied against their authorities, banks and landowners';
+
+                text += Q.terror_activated
+                    ? ', and are even enacting bombings and boycotts against urbanity.'
+                    : ', and are enacting boycotts against urbanity.';
+
+                var leaders = leader || 'Claus Heim and Wilhelm Hamkens';
+
+                text += ' The main driving force behind their radical and uncompromising behavior is the Landvolkbewegung, a radical nationalist, anti-republican movement (with grassroots tied to the RLB and NSDAP) led by '
+                    + leaders
+                    + '. It is especially prominent in Schleswig-Holstein and Pomerania, and has caused a shockwave beyond East Elbian areas, creating momentum for agrarian forces.';
+
+                return text;
+            }
         }
     ];
 
-    var visible = focuses.filter(function (f) { return f.when(); });
+    var visible = focuses
+        .filter(function (f) { return f.when(); })
+        .map(function (f) { return { img: f.img, name: f.name, desc: f.desc() }; });
 
-    // Nothing changed since the last build: leave the DOM alone (no flicker)
-    var key = visible.map(function (f) { return f.name; }).join('|');
+    // Key includes rendered text, so conditional changes trigger a rebuild
+    var key = visible.map(function (f) { return f.name + ':' + f.desc; }).join('|');
     if (bar.dataset.key === key) return true;
     bar.dataset.key = key;
 
     bar.innerHTML = '';
-    bar.style.display = visible.length ? '' : 'none';   // collapse the reserved space when empty
+    bar.style.display = visible.length ? '' : 'none';
 
     visible.forEach(function (f) {
         var item = document.createElement('div');
