@@ -2564,6 +2564,14 @@ if (Q.capital_strike_progress >= cap.strike || Q.budget <= -5) {
     Q.business_confidence_met = 1;
 }
 
+// CAPPERS
+
+if (Q.left_split)          Q.left_strength = Math.min(Q.left_strength, 10);
+if (Q.centrists_resign)    Q.center_strength = Math.min(Q.center_strength, 10);
+if (Q.reformists_resign)   Q.reformist_strength = Math.min(Q.reformist_strength, 10);
+if (Q.unions_independent)  Q.labor_strength = Math.min(Q.labor_strength, 10);
+if (Q.neorev_split)        Q.neorevisionist_strength = Math.min(Q.neorevisionist_strength, 10);
+
 
 // ============================================================================
 // EVENT CHECK
