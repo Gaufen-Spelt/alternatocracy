@@ -1,4 +1,4 @@
-title: Wilhelm Dittmann
+Title: Wilhelm Dittmann
 is-pinned-card: true
 tags: advisor, centrist
 card-image: img/portraits/dittmann.jpg
@@ -10,10 +10,40 @@ new-page: true
 
 = Wilhelm Dittmann
 
-Wilhelm Dittmann is member of the Reichstag and one of the founders of USPD.
+Wilhelm Dittmann is a member of the Reichstag and one of the founders of the USPD.
 
-- @stab: Back in the stab bro
+- @stab
+- @expose
+- @party_discipline
 
 @stab
+title: Expose "Back in the stab myth".
+subtitle: Wilhelm Dittmann may expose the myth.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if spd_in_government = 0 : SPD not in government. ?] [? if interior_minister_party != "SPD" : The SPD does not control the Interior Ministry. ?]
+choose-if: advisor_action_timer == 0 and spd_in_government == 1 and interior_minister_party == "SPD"
+on-arrival: advisor_action_timer = 6; last_advisor_action = 1
+go-to: police.restart
+view-if: not war_guilt
 
-didi
+Wilhelm Dittmann exposes the myth, which states that somehow republicans have backstabbed Kaiser's regime, despite the clear collapse of Germany in Great War. 
+
+@expose
+title: Expose the secret rearmament plans of the previous foreign ministry!
+subtitle: Wilhelm Dittmann reveals covert military cooperation behind the Treaty of Versailles.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if spd_in_government = 0 : SPD not in government. ?]
+choose-if: advisor_action_timer == 0 and spd_in_government == 1
+view-if: rearmament_exposed == 0
+on-arrival: advisor_action_timer = 6; last_advisor_action = 2; west_relation += 2; east_relation += 1; nationalism -= 5*(1-dissent); pro_republic += 5*(1-dissent); coalition_dissent += 1; rearmament_exposed += 1; reparations_negotiation += 3; coup_progress += 2
+
+The previous foreign ministry, despite its benevolent and peaceful face, was secretly helping the Reichswehr to build up its forces, in contravention of the Treaty of Versailles.
+
+The Allies are grateful of our exposure and repudiation of militarism. Our partners in the coalition are less supportive.
+
+@party_discipline
+title: Party Discipline
+subtitle: Reduce dissent across the party.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 10; left_dissent -= 10; labor_dissent -= 5; center_dissent -= 15; reformist_dissent -= 5; neorevisionist_dissent -= 3
+
+We have enforced party discipline to reduce dissent across all factions.
