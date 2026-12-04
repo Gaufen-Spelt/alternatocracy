@@ -204,7 +204,7 @@ on-arrival: {!
 
 // Reset factional advisors
 var names = ["levi", "sender", "rosenfeld", "seydewitz", "siemsen",
-             "hilferding", "wels", "muller", "breitscheid",
+             "hilferding", "wels", "muller", "breitscheid", "dittmann",
              "severing", "braun", "juchacz", "pfulf",
              "leipart", "aufhauser", "wissell", "woytinsky",
              "mierendorff", "leber", "schumacher"];
@@ -260,7 +260,7 @@ if (lead1 >= 30) {
 var pool = {left: 0, center: 0, labor: 0, ref: 0, neo: 0, soc: 0, eth: 0};
 
 pool.left   = Q.left_split ? 0 : (Q.levi_dead ? 4 : 5);
-pool.center = Q.centrists_resign ? 1 : (Q.muller_dead ? 3 : 4);
+pool.center = Q.centrists_resign ? 1 : (Q.muller_dead ? 4 : 5);
 pool.ref    = Q.reformists_resign ? 1 : 4;
 pool.labor  = Q.unions_independent ? 1 : 4;
 pool.neo    = (Q.neorevisionism > 0) ? (Q.neorev_split ? 2 : 3) : 0;
@@ -421,7 +421,7 @@ subtitle: Withdraw every faction advisor and choose again.
 view-if: n_advisors > 0
 on-arrival: {!
 var names = ["levi", "sender", "rosenfeld", "seydewitz", "siemsen",
-             "hilferding", "wels", "muller", "breitscheid",
+             "hilferding", "wels", "muller", "breitscheid", "dittmann",
              "severing", "braun", "juchacz", "pfulf",
              "leipart", "aufhauser", "wissell", "woytinsky",
              "mierendorff", "leber", "schumacher"];
@@ -518,6 +518,16 @@ on-arrival: breitscheid_advisor = 1; n_advisors += 1; center_advisors += 1
 go-to: advisor_menu
 
 Rudolf Breitscheid is now an advisor.
+
+@add_dittmann
+title: Wilhelm Dittmann
+subtitle: <span style="display: flex; align-items: flex-start; gap: 12px;"><img src="img/portraits/dittmann.jpg" style="width: 25%; height: auto; object-fit: cover; border: 5px solid #000000ff; flex-shrink: 0;"><span>Dittmann is a member of the Reichstag and one of the founders of the USPD. He was a People's Deputy in the revolutionary government of 1918 and returned to the SPD after the parties reunited.</span></span>{!<br><br>!}[? if difficulty < 0 : Actions - Expose the Stab-in-the-Back Myth, Expose Secret Rearmament, Party Discipline ?]
+tags: center_advisor
+view-if: dittmann_advisor = 0 and center_advisors < center_slots and centrists_resign = 0
+on-arrival: dittmann_advisor = 1; n_advisors += 1; center_advisors += 1
+go-to: advisor_menu
+
+Wilhelm Dittmann is now an advisor.
 
 ################### reformists
 
