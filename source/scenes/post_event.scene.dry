@@ -929,10 +929,8 @@ function applyEvents() {
 
     if (Q.year == 1928 && Q.month >= 6 && Q.johansen_plan <= 0) {
         Q.landvolkbewegung_leader = "Hamkens";
-        Q.landvolkbewegung_progress += 5;
         Q.Landvolkbewegung_coup = 1;
     } else {
-        Q.landvolkbewegung_progress -= 5;
         Q.Landvolkbewegung_coup = 0;
         Q.nationalism -= 2;
     }
