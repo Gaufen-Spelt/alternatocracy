@@ -945,6 +945,9 @@ function applyEvents() {
     } else {
         Q.Landvolkbewegung_coup = 0;
         Q.nationalism -= 2;
+        Q.rural_farmers_dvp += 3;
+        Q.rural_farmers_ddp += 1;
+        Q.rural_farmers_nsdap -= 2;
     }
 
     if (Q.year == 1928 && Q.month >= 9 && Q.Landvolkbewegung_coup >= 1) {
