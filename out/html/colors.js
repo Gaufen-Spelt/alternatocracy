@@ -9,6 +9,7 @@ window.partyColors = {
   'DVP': '#B8860B',
   'DDP': '#FFD700',
   'WP': '#8B4513',
+  'RLB': '#4A5D23',
   'BVP': '#4682B4',
   'NSDAP': '#8B5A00',
   'CNBLP': '#556B2F',
@@ -48,6 +49,8 @@ window.partyInfo = {
   'WP': 'Reich Party of the German Middle Class (Wirtschaftspartei). An interest party of small business owners, artisans, shopkeepers, and homeowners. Opposes high taxation, revaluation burdens, and organized labor. Focused on economic issues, with ideology secondary.',
 
   'BVP': 'Bavarian People\'s Party. A conservative Catholic regional party. Strongly federalist and particularist, defending Bavarian autonomy against Berlin. Socially traditional and anti-socialist, it sits close to the Centre Party but pursues a more independent line.',
+
+  'RLB': 'Reichs-Landbund (Reich Rural League). A powerful conservative agrarian lobby representing large estate owners and agricultural producers, especially in the east and north. Strongly protectionist, anti-socialist, and skeptical of Weimar parliamentary compromise, though often pulled between elite estate interests, nationalist agitation, and restive smallholders.',
 
   'NSDAP': 'National Socialist German Workers\' Party. A radical nationalist, antisemitic, and anti-democratic movement. Demands the abolition of Versailles, the destruction of Marxism, and an authoritarian "national community." Mass-mobilizing and paramilitary in method, with support growing among the middle classes, youth, and the economically distressed.',
 

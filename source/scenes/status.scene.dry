@@ -265,6 +265,14 @@ if (Q.german_peasantry >= 1) {
     });
 }
 
+if (Q.reichslandbund >= 1) {
+    movements.push({
+        name: "RLB",
+        ideology: Q.reichs_landbund_ideology || 'Agrarian Conservatism',
+        leader: Q.reichs_landbund_leader || 'Kalckreuth'
+    });
+}
+
 if (Q.landvolkbewegung >= 1) {
     movements.push({
         name: "Landvolkbewegung",
