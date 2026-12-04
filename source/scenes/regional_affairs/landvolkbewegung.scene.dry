@@ -12,17 +12,28 @@ on-arrival: landvolkbewegung_timer += 4
 
 Driven by the crisis in the Schleswig Holstein, farmers have organized under **Landvolkbewegung** movement.
 
+- @investigation: Launch investigation into Heim's terror attacks.
 - @notprogramm: Issue emergency relief measures (Notprogramm).
 - @johansen: Johansen of DVP is making the move.
 - @suppress: Suppress Landvolkbewegung's rallies and protests.
 - @return: Back.
 - @easy_discard
 
+@investigation
+subtitle: Claus Heim's squad is actively participating in terrorist attacks.
+view-if: terror_activated and landvolkbewegung_progress >= 10
+on-arrival: investigate_landvolkbewegung = 1; prussian_police_loyalty += 0.02; landvolkbewegung_progress -= 2;
+max-visits: 1
+choose-if: prussian_police_loyalty >= 0.8 or interior_minister_party == SPD
+unavailable-subtitle: We must get support of either interior or Prussian police.
+
+Claus Heim's squad is actively participating in crimes against the republic. We must investigate them and eventually crackdown on them.
+
 @suppress
 subtitle: Our Prussian Police will suppress these antisemitic and populist rallies.
 choose-if: prussian_police_loyalty >= 0.50
 unavailable-subtitle: Our police is unloyal enough.
-on-arrival: rural_farmers_spd -= 4; dvp_relation -= 1; rural_agri_spd -= 1; nationalism -= 2; unemployed += 0.05; landvolkbewegung_progress += 1; pro_republic += 2; {!
+on-arrival: rural_farmers_spd -= 4; dvp_relation -= 1; rural_agri_spd -= 1; nationalism -= 2; unemployed += 0.05; landvolkbewegung_progress -= 1; pro_republic += 2; {!
 Q.unemployment_exposure.rural_farmers += 0.1;
 !}
 
@@ -47,3 +58,4 @@ unavailable-subtitle: We lack enough of resources. (2 resources)
 subtitle: -2 resources.
 
 Despite providing farmers with subsidies and various foods to calm them down, our measures are unsufficient enough.
+

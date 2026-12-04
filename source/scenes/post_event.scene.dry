@@ -926,6 +926,20 @@ function applyEvents() {
 
         Q.election_records.concat(Q.party_support_records).forEach(r => r['cnblp'] = 0);
     }
+
+    if (Q.year == 1928 && Q.month >= 6 && Q.johansen_plan <= 0) {
+        Q.landvolkbewegung_leader = "Hamkens";
+        Q.landvolkbewegung_progress += 5;
+        Q.Landvolkbewegung_coup = 1;
+    } else {
+        Q.landvolkbewegung_progress -= 5;
+        Q.Landvolkbewegung_coup = 0;
+        Q.nationalism -= 2;
+    }
+
+    if (Q.year == 1928 && Q.month >= 9 && Q.Landvolkbewegung_coup >= 1) {
+        Q.terror_activated = 1;
+    }
 }
 
 

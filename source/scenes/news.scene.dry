@@ -28,8 +28,11 @@ new-page: true
 
 [? if year == 1928 and month == 3 and weeks >= 2: In spite of the fears of RLB and DNVP, CNBLP has rejected the merger with DBP, citing their differences such as agrarian populism of DBP and their main goal - to contain that exact agrarian unrest (upon which DBP was feeding on) and give them representation ?]
 
+[? if year == 1928 and month == 6 and Landvolkbewegung_coup: Unable to convince Landbund and Bauernverein to unite in the face of crisis due to fundamental differences between liberal Bauernverein and conservative Landbund, who are unwilling to negotiate under the same floor with Bauernverein, the talks have collapsed and Johansen, whose influence has been diminished, has been ousted as the leader and populist-radicals have taken over, led by Hamkens and Heim.?]
 
+[? if year == 1928 and month == 6 and not Landvolkbewegung_coup: Johannes has finally with slight edge convinced Landbund to accept union with Bauernverein and begin joint efforts to lobby national government. This move has also absorbed much of radicalism and diminished influence of radicals within Landvolkbewegung.?]
 
+[? if year == 1928 and month == 9 and Landvolkbewegung_coup: Landvolkbewegung has officially transitioned to active civil disobedience and in some instances terrorist attacks. ?]
 
 
 
