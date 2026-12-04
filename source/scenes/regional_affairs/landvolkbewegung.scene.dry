@@ -9,7 +9,29 @@ view-if: landvolkbewegung_timer <= 0 and landvolkbewegung >= 1
 
 = Landvolkbewegung Crisis
 
-Shi is mad, I guess?
+Driven by the crisis in the Schleswig Holstein, farmers have organized under **Landvolkbewegung** movement.
 
+- @notprogramm: Issue emergency relief measures (Notprogramm).
+- @johansen: Johansen of DVP is making the move.
 - @return: Back.
 - @easy_discard
+
+@johansen
+subtitle: Johansen, main leader of Landvolkbewegung, is attempting to unify Landbund (representing wealthy, conservative estate owners) and Bauernverein (representing small farmers and cottagers) in order to effective combat peasant radicalism. <br> We are opposed against funding such ideas, however current rising radicalism might energize nationalists; perhaps, we should support his gambit? (-3 resources)
+view-if: spd_reformist and year == 1928 and month < 3
+choose-if: resources >= 3
+unavailable-subtitle: We lack enough resources to fund Johansen's plan. (-3 resources)
+on-arrival: johansen_plan = 1; resources -= 3; pro_republic += 3; dvp_relation += 0.5; rural_farmers_dvp += 2; rural_agri_spd += 1
+
+Adolf "Hermann Harald" Johansen's idea lies in securing the merger or at least unity between Landbund of conservatives and Bauernverein of liberals, convincing them to unite for the sake of effective representation and lobbying of state, especially in the wake of rural protests. If he were to succeed, according to our strategy, much of **rural fury** should be absorbed and Landvolkbewegung would lose much of it's momentum. This also might backfire against us in case right wing consolidate against us, but immediate threat right now is clear.
+
+@notprogramm
+on-arrival: unemployed -= 0.01; pro_republic += 1; resources -= 2; rural_farmers_spd += 2; notprogramm = 1; {!
+Q.unemployment_exposure.rural_farmers -= 0.02;
+!}
+view-if: notprogramm <= 0
+choose-if: resources >= 2
+unavailable-subtitle; We lack enough of resources. (2 resources)
+subtitle: -2 resources.
+
+Despite providing farmers with subsidies and various foods to calm them down, our measures are unsufficient enough.
