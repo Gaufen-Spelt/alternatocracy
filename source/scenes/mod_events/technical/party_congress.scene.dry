@@ -281,6 +281,29 @@ for (var key in slots) {
     slots[key] = Math.min(slots[key], pool[key]);
 }
 
+// Redistribute slots a faction can't fill to the strongest factions with spare advisors
+var order = f.map(function(x) { return x.k; });
+["left", "center", "labor", "ref", "neo"].forEach(function(k) {
+    if (order.indexOf(k) < 0) order.push(k);
+});
+
+var assigned = 0;
+for (var key2 in slots) { assigned += slots[key2]; }
+
+var TARGET_SLOTS = 3;
+var progress = true;
+while (assigned < TARGET_SLOTS && progress) {
+    progress = false;
+    for (var i = 0; i < order.length && assigned < TARGET_SLOTS; i++) {
+        var k = order[i];
+        if (slots[k] < pool[k]) {
+            slots[k]++;
+            assigned++;
+            progress = true;
+        }
+    }
+}
+
 Q.left_slots = slots.left;
 Q.center_slots = slots.center;
 Q.labor_slots = slots.labor;
