@@ -944,6 +944,7 @@ function applyEvents() {
         Q.Landvolkbewegung_coup = 1;
     } else {
         Q.Landvolkbewegung_coup = 0;
+        Q.landvolkbewegung_ideology = "Agrarian corporatism";
         Q.nationalism -= 2;
         Q.rural_farmers_dvp += 3;
         Q.rural_farmers_ddp += 1;
