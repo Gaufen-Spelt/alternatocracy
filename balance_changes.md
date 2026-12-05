@@ -48,3 +48,33 @@ cooperation with KPD: communist_coalition += 1 if it is <= 0
 Schumacher:
 no balance change. Fundraising text is now hardcoded "+3 resources"
   instead of [+ dues +] (the effect was already +3)
+
+
+
+
+= Strengths
+
+05.12.26. (strengths nerf)
+
+Left strength:
+crisis program, support left: left_strength +10 > +5
+crisis program, adopt left: left_strength +15 > +10
+land reform: left_strength +8 > +6
+confronting Nazis, far right: left_strength +5 > +3
+media, appeal to white-collar workers: left_strength +5 > +3
+
+Labor strength:
+works councils (1st step): labor_strength +8 > +6
+national and sectorial works councils (2nd step): labor_strength +8 > +6
+sectorial works councils (3rd step): labor_strength +8 > +6
+international relations, Keynes contact: labor_strength +8 > +6
+confronting Nazis, WTB outcome: labor_strength +20 > +10
+
+Reformist strength:
+crisis program, support moderate: reformist_strength +8 > +3
+international relations, LSI contacts: reformist_strength +6 > +5
+  +1 if year <= 1927 (so +6 early, +5 later)
+people's party: reformist_strength +15 > +10 (neorevisionist stays +15)
+
+Baade / Leipart:
+WTB plan (economic crisis): labor_strength +1 > +3
