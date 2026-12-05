@@ -22,11 +22,8 @@ subtitle: An emergency infusion of resources.
 choose-if: advisor_action_timer = 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 on-arrival: advisor_action_timer = 16; resources += 3
-#view-if: difficulty < 1
 
-# Schumacher's emergency fundraising is available on all difficulties.
-
-We have gained +[+ dues +] resources.
+We have gained +3 resources.
 
 @build_reichsbanner
 title: Reichsbanner

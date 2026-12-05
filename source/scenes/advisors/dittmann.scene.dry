@@ -31,8 +31,8 @@ Wilhelm Dittmann exposes the myth, which states that somehow republicans have ba
 @expose
 title: Expose the secret rearmament plans of the previous foreign ministry!
 subtitle: Wilhelm Dittmann reveals covert military cooperation behind the Treaty of Versailles.
-unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if spd_in_government = 0 : SPD not in government. ?]
-choose-if: advisor_action_timer == 0 and spd_in_government == 1
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if spd_in_government = 0 : SPD not in government. ?] [? if foreign_minister_party != "SPD" : The SPD does not control the Foreign Ministry. ?]
+choose-if: advisor_action_timer == 0 and spd_in_government == 1 and foreign_minister_party == SPD
 view-if: rearmament_exposed == 0
 on-arrival: advisor_action_timer = 6; last_advisor_action = 2; west_relation += 2; east_relation += 1; nationalism -= 5*(1-dissent); pro_republic += 5*(1-dissent); coalition_dissent += 1; rearmament_exposed += 1; reparations_negotiation += 3; coup_progress += 2
 
