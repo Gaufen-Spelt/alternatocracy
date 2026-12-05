@@ -69,7 +69,7 @@ on-arrival: rb_strength += 100; rb_militancy += 0.05; workers_spd += 3; new_midd
 go-to: if_end
 
 @wtb
-on-arrival: workers_spd += 8; unemployed_spd += 8; new_middle_spd += 5; labor_strength += 20; workers += 2
+on-arrival: workers_spd += 8; unemployed_spd += 8; new_middle_spd += 5; labor_strength += 10; workers += 2
 view-if: wtb_adopted == 1
 go-to: if_end
 

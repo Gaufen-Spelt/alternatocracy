@@ -26,7 +26,7 @@ on-arrival: pro_republic += 3; enemies = "anti-democratic parties"; center_stren
 Attacking the far right and left is popular among all but the left wing of our party, who would prefer to be fighting the bourgeois parties. This might also hamper our ability to reconcile with the KPD in the future.
 
 @far_right
-on-arrival: pro_republic += 2; nationalism -= 1; enemies = "far right"; left_strength += 5; left_dissent -= 5; workers_nsdap -= 3; workers_dnvp -= 3;
+on-arrival: pro_republic += 2; nationalism -= 1; enemies = "far right"; left_strength += 3; left_dissent -= 5; workers_nsdap -= 3; workers_dnvp -= 3;
 
 Attacking the far right is popular among the entire party, although the left considers the bourgeois parties to be just as dangerous, while the right is critical of our lack of response to the KPD. Our bourgeois coalition partners are also skeptical of our lack of commitment to anti-communism.
 
