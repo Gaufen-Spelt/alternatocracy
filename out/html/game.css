@@ -1831,29 +1831,17 @@ body.dark-mode .focus-tooltip {
   }
 }
 
-@media screen and (max-width: 1100px) {
-  #page {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "main"
-      "left"
-      "sidebar";
-    padding: 10px;
-  }
-  .tools {
-    position: static;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    max-height: none;
-    overflow-y: visible;
-  }
-  #qualities, #qualities_main { overflow-y: visible; }
-}
-
-
 body.focus-mode-expanded #page {
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
+}
+
+
+@media screen and (min-width: 901px) and (max-width: 1250px) {
+  #page {
+    grid-template-columns: 220px minmax(0, 1fr) 220px;
+    gap: 12px;
+    padding: 12px;
+  }
 }
