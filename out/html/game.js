@@ -410,6 +410,8 @@ var main = function(dendryUI) {
   var bottom = document.getElementById('bottom_panel');
   if (!page || !wrapper) return;
   wrapper.style.display = 'none';
+  var mw = document.getElementById('main_wrapper');
+  if (mw) mw.style.display = 'none';
   if (bottom) bottom.style.display = 'none';
   page.style.gridTemplateColumns = '1fr';
   page.style.gridTemplateAreas = '"main"';
@@ -421,6 +423,8 @@ window.SidebarAdd = function() {
   var bottom = document.getElementById('bottom_panel');
   if (!page || !wrapper) return;
   wrapper.style.removeProperty('display');
+  var mw = document.getElementById('main_wrapper');
+  if (mw) mw.style.removeProperty('display');
   if (bottom) bottom.style.removeProperty('display');
   page.style.removeProperty('grid-template-columns');
   page.style.removeProperty('grid-template-areas');
@@ -601,19 +605,24 @@ window.updateBottomPanel = function() {
 
   // TODO: have some code for tabbed sidebar browsing.
 window.updateSidebar = function() {
-  $('#qualities').empty();
-  var scene = dendryUI.game.scenes[window.statusTab];
+  window.renderSidebar('status', 'qualities_main');
+  window.renderSidebar(window.statusTab, 'qualities');
+};
+
+window.renderSidebar = function(sceneId, containerId) {
+  $('#' + containerId).empty();
+  var scene = dendryUI.game.scenes[sceneId];
   dendryUI.dendryEngine._runActions(scene.onArrival);
   var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
-  $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));
+  $('#' + containerId).append(dendryUI.contentToHTML.convert(displayContent));
 
   if (scene.onDisplay) {
       dendryUI.dendryEngine._runActions(scene.onDisplay);
   }
 
-  if (window.statusTab === 'status' || window.statusTab === 'status.politics' || window.statusTab === 'status.paramilitaries') {
+  if (sceneId === 'status' || sceneId === 'status.politics' || sceneId === 'status.paramilitaries') {
       var Q = dendryUI.dendryEngine.state.qualities;
-      var qualitiesEl = document.getElementById('qualities');
+      var qualitiesEl = document.getElementById(containerId);
       var paragraphs = qualitiesEl.querySelectorAll('p');
 
       function attachPortrait(name, textPrefix, rowClass, imgClass) {
@@ -740,7 +749,7 @@ window.updateSidebar = function() {
 
 
   window.justLoaded = true;
-  window.statusTab = "status";
+  window.statusTab = "status.politics";
   window.dendryModifyUI = main;
   console.log("Modifying stats: see dendryUI.dendryEngine.state.qualities");
 
@@ -750,6 +759,7 @@ window.updateSidebar = function() {
         var sidebar_fs = fs - 0.1;
         document.getElementById("content").setAttribute("style", "font-size: " + fs + "em;");
         document.getElementById("stats_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
+        document.getElementById("main_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
         document.getElementById('font_size_value').textContent = window.dendryUI.font_size.toFixed(1) + "em";
         window.dendryUI.saveSettings();
   }
@@ -760,6 +770,7 @@ window.updateSidebar = function() {
         var sidebar_fs = fs - 0.1;
         document.getElementById("content").setAttribute("style", "font-size: " + fs + "em;");
         document.getElementById("stats_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
+        document.getElementById("main_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
         document.getElementById('font_size_value').textContent = window.dendryUI.font_size.toFixed(1) + "em";
         window.dendryUI.saveSettings();
   }
@@ -775,6 +786,7 @@ window.updateSidebar = function() {
         var sidebar_fs = fs - 0.1;
         document.getElementById("content").setAttribute("style", "font-size: " + fs + "em;");
         document.getElementById("stats_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
+        document.getElementById("main_sidebar").setAttribute("style", "font-size: " + sidebar_fs + "em;");
     }
     document.getElementById('font_size_value').textContent = window.dendryUI.font_size.toFixed(1) + "em";
     window.pinnedCardsDescription = "Advisor cards - actions are only usable once per 6 months.";

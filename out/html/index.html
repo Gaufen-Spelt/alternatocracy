@@ -343,6 +343,16 @@
     <!-- #page is a CSS grid: [#mid_panel (main)] [#tools_wrapper (sidebar)] as direct siblings -->
     <div id='page'>
 
+        <div id="main_wrapper">
+            <div id='main_sidebar' class='tools left'>
+                <div class="tab_container">
+                    <button class="tab_button active" id="main_tab">Main</button>
+                </div>
+                <div id="qualities_main">
+                </div>
+            </div>
+        </div><!-- /#main_wrapper -->
+
         <div id="mid_panel">
             <header>
                 <h1 id="game-title">Weimar History: An Alternate Perspective</h1>
@@ -391,8 +401,7 @@
         <div id="tools_wrapper">
             <div id='stats_sidebar' class='tools left'>
                 <div class="tab_container">
-                    <button class="tab_button active" id="main_tab" onclick="window.changeTab('status', 'main_tab');">Main</button>
-                    <button class="tab_button" id="politics_tab" onclick="window.changeTab('status.politics', 'politics_tab');">Politics</button>
+                    <button class="tab_button active" id="politics_tab" onclick="window.changeTab('status.politics', 'politics_tab');">Politics</button>
                     <button class="tab_button" id="paramilitary_tab" onclick="window.changeTab('status.paramilitaries', 'paramilitary_tab');">Defense</button>
                     <button class="tab_button" id="poll_tab" onclick="window.changeTab('status.polls', 'poll_tab');">Polls</button>
                     <!-- <button class="tab_button" id="social_tab" onclick="window.changeTab('status.social', 'social_tab');">Policies</button> -->

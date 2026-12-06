@@ -119,7 +119,8 @@ body.dark-mode .stats-box {
 
 
 
-body.focus-mode #stats_sidebar {
+body.focus-mode #stats_sidebar,
+body.focus-mode #main_sidebar {
   display: none !important;
 }
 
@@ -164,10 +165,10 @@ body.focus-mode-expanded #content {
    ===================================================================== */
 #page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  grid-template-areas: "main sidebar";
+  grid-template-columns: 260px minmax(0, 1fr) 260px;
+  grid-template-areas: "left main sidebar";
   gap: 20px;
-  max-width: 1150px;
+  max-width: 1450px;
   margin: 0 auto;
   padding: 20px;
   align-items: start;
@@ -189,6 +190,7 @@ body.focus-mode-expanded #content {
    #tools_wrapper is position:static so the sidebar can be pulled out
    into the grid. The sidebar is placed RIGHT via grid-area: sidebar.
    ===================================================================== */
+#main_wrapper,
 #tools_wrapper {
   grid-area: sidebar;
   position: static;
@@ -226,6 +228,9 @@ body.focus-mode-expanded #content {
   left: auto !important;
 }
 
+#main_wrapper { grid-area: left; }
+#main_sidebar { grid-area: left; }
+
 .tools::-webkit-scrollbar       { width: 5px; }
 .tools::-webkit-scrollbar-track { background: var(--tab-bg-color); }
 .tools::-webkit-scrollbar-thumb { background: var(--border-color); }
@@ -236,6 +241,7 @@ body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: 
 /* =====================================================================
    QUALITIES PANEL (#qualities — single panel in older HTML)
    ===================================================================== */
+#qualities_main,
 #qualities {
   padding: 0.6em;
   text-indent: 0;
@@ -250,12 +256,14 @@ body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: 
   overflow-wrap: break-word;
 }
 
-#stats_sidebar .tab_container {
+#stats_sidebar .tab_container,
+#main_sidebar .tab_container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr));
   flex: 0 0 auto;
 }
-#stats_sidebar .tab_button {
+#stats_sidebar .tab_button,
+#main_sidebar .tab_button {
   white-space: normal;
   overflow: visible;
   text-overflow: clip;
@@ -264,21 +272,30 @@ body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: 
   font-size: 0.75em;
 }
 
+#qualities_main,
 #qualities * { max-width: 100%; box-sizing: border-box; }
+#qualities_main,
 #qualities button {
   display: inline-block;
   white-space: normal;
   margin: 0.15em 0;
   line-height: 1.2;
 }
+#qualities_main,
 #qualities table { table-layout: fixed; min-width: 0; width: 100%; }
+#qualities_main,
 #qualities td, #qualities th { word-wrap: break-word; overflow-wrap: anywhere; }
+#qualities_main,
 #qualities svg, #qualities img, #qualities canvas { max-width: 100%; height: auto; }
 
+#qualities_main,
 #qualities::-webkit-scrollbar       { width: 4px; }
+#qualities_main,
 #qualities::-webkit-scrollbar-track { background: var(--tab-bg-color); }
+#qualities_main,
 #qualities::-webkit-scrollbar-thumb { background: var(--border-color); }
 
+#qualities_main,
 #qualities p {
   text-indent: 0;
   margin-bottom: 0.5em;
@@ -286,6 +303,7 @@ body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: 
   color: var(--text-color);
 }
 
+#qualities_main,
 #qualities h1 {
   font-size: 1.1em;
   font-weight: normal;
@@ -1192,6 +1210,7 @@ body.dark-mode tr.row-neutral   { background-color: rgba(120, 120, 120, 0.10); }
   #page {
     grid-template-columns: 1fr;
     grid-template-areas:
+      "left"
       "main"
       "sidebar";
     padding: 10px;
