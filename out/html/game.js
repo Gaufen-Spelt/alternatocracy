@@ -415,6 +415,7 @@ var main = function(dendryUI) {
   if (bottom) bottom.style.display = 'none';
   page.style.gridTemplateColumns = '1fr';
   page.style.gridTemplateAreas = '"main"';
+  page.style.maxWidth = '900px';
 };
 
 window.SidebarAdd = function() {
@@ -428,6 +429,7 @@ window.SidebarAdd = function() {
   if (bottom) bottom.style.removeProperty('display');
   page.style.removeProperty('grid-template-columns');
   page.style.removeProperty('grid-template-areas');
+  page.style.removeProperty('max-width');
 };
 
 
