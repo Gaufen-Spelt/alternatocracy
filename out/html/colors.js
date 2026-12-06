@@ -8,7 +8,7 @@ window.partyColors = {
   'KPD': '#8B0000',
   'DVP': '#B8860B',
   'DDP': '#FFD700',
-  'WP': '#8B4513',
+  'WP': '#363636',
   'RLB': '#4A5D23',
   'BVP': '#4682B4',
   'NSDAP': '#8B5A00',

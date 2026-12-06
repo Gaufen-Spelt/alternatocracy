@@ -657,8 +657,8 @@ window.renderHistoryMini = function() {
     var Q = window.dendryUI.dendryEngine.state.qualities;
     if (!window.d3 || !d3.linegraph) return;
 
-    var partyColors = { 'other': '#a0a0a0', 'wp': '#8A6FB5', 'vrp': '#2FA4A4' };
-    var partyNames  = { 'other': 'Others', 'wp': 'WP', 'vrp': 'VRP' };
+    var partyColors = { 'other': '#a0a0a0' };
+    var partyNames  = { 'other': 'Others' };
 
     if (window.partyColors) {
         Object.keys(window.partyColors).forEach(function(key) {
@@ -731,7 +731,7 @@ for (var i = 0; i < Q.parties.length; i++) {
     switch (p) {
         case 'srpd':  Q.party_labels[p] = Q.srpd_name || 'SRPD'; break;
         case 'ddp':   Q.party_labels[p] = Q.ddp_name || 'DDP'; break;
-        case 'wp':    Q.party_labels[p] = 'The Reich Party of the German Middle Class / WP'; break;
+        case 'wp':    Q.party_labels[p] = 'WP'; break;
         case 'other': Q.party_labels[p] = 'Others'; break;
         default:      Q.party_labels[p] = p.toUpperCase();
     }
