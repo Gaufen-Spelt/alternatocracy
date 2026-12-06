@@ -241,8 +241,8 @@ body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: 
 /* =====================================================================
    QUALITIES PANEL (#qualities — single panel in older HTML)
    ===================================================================== */
-#qualities_main,
-#qualities {
+#qualities,
+#qualities_main {
   padding: 0.6em;
   text-indent: 0;
   line-height: 1.3em;
@@ -272,39 +272,45 @@ body.dark-mode .tools  { border-style: double; border-width: 4px; border-color: 
   font-size: 0.75em;
 }
 
-#qualities_main,
-#qualities * { max-width: 100%; box-sizing: border-box; }
-#qualities_main,
-#qualities button {
+#qualities *,
+#qualities_main * { max-width: 100%; box-sizing: border-box; }
+#qualities button,
+#qualities_main button {
   display: inline-block;
   white-space: normal;
   margin: 0.15em 0;
   line-height: 1.2;
 }
-#qualities_main,
-#qualities table { table-layout: fixed; min-width: 0; width: 100%; }
-#qualities_main,
-#qualities td, #qualities th { word-wrap: break-word; overflow-wrap: anywhere; }
-#qualities_main,
-#qualities svg, #qualities img, #qualities canvas { max-width: 100%; height: auto; }
+#qualities table,
+#qualities_main table { table-layout: fixed; min-width: 0; width: 100%; }
+#qualities td,
+#qualities_main td,
+#qualities th,
+#qualities_main th { word-wrap: break-word; overflow-wrap: anywhere; }
+#qualities svg,
+#qualities_main svg,
+#qualities img,
+#qualities_main img,
+#qualities canvas,
+#qualities_main canvas { max-width: 100%; height: auto; }
 
-#qualities_main,
-#qualities::-webkit-scrollbar       { width: 4px; }
-#qualities_main,
-#qualities::-webkit-scrollbar-track { background: var(--tab-bg-color); }
-#qualities_main,
-#qualities::-webkit-scrollbar-thumb { background: var(--border-color); }
+#qualities::-webkit-scrollbar,
+#qualities_main::-webkit-scrollbar { width: 4px; }
+#qualities::-webkit-scrollbar-track,
+#qualities_main::-webkit-scrollbar-track { background: var(--tab-bg-color); }
+#qualities::-webkit-scrollbar-thumb,
+#qualities_main::-webkit-scrollbar-thumb { background: var(--border-color); }
 
-#qualities_main,
-#qualities p {
+#qualities p,
+#qualities_main p {
   text-indent: 0;
   margin-bottom: 0.5em;
   text-align: left;
   color: var(--text-color);
 }
 
-#qualities_main,
-#qualities h1 {
+#qualities h1,
+#qualities_main h1 {
   font-size: 1.1em;
   font-weight: normal;
   text-align: center;
