@@ -949,7 +949,7 @@ function applyEvents() {
 
     // ========================================== CNBLP
 
-    if (Q.year == 1928 && Q.month >= 3 && Q.cnblp_formed != 1) {
+    if (Q.year == 1928 && Q.month >= 3 && Q.cnblp_formed != 1 && Q.landvolkbewegung) {
         ['workers', 'unemployed', 'rural', 'catholics', 'new_middle', 'old_middle'].forEach(group => {
             Q[group + '_cnblp'] = Q[group + '_cnblp'] || 0;
         });
@@ -985,6 +985,27 @@ function applyEvents() {
         Q.rural_farmers_ddp += 1;
         Q.rural_farmers_nsdap -= 2;
         Q.landvolkbewegung_trigger = 1;
+    }
+
+    if (Q.year == 1928 && Q.month == 9 && Q.stahlhelm_furstenwalde != 1) {
+        Q.stahlhelm_furstenwalde = 1;
+    
+    let total_left = (Q.spd_r || 0) + (Q.kpd_r || 0) + (Q.sapd_r || 0) + (Q.ddp_r || 0) + (Q.srpd_r || 0);
+
+    if (Q.sh_bans_p >= 1 || 
+        Q.nationalism >= 25 || 
+        Q.hugenberg_momentum >= 450 || 
+        Q.ideology == "Left" || 
+        Q.landvolkbewegung == 1 || 
+        total_left >= 40) {
+        
+        Q.furstenwalde_message = 1;
+        Q.stahlhelm_status = 0;
+    } else {
+        Q.furstenwalde_message = 2;
+        Q.stahlhelm_status = 1;
+        this.achieve('annahmeerklarung');
+      } 
     }
 
     if (Q.year == 1928 && Q.month >= 9 && Q.Landvolkbewegung_coup >= 1) {

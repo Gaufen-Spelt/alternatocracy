@@ -722,7 +722,7 @@ view-if: grand_coalition >= 50 and grand_coalition_failed == 0
 choose-if: not dvp_rightist and dvp_relation > 20
 unavailable-subtitle: [? if dvp_rightist: Scholz's DVP has refused to co-operate with us. ?] [? if dvp_relation <= 20: DVP is unwilling to work with us. ?]
 subtitle: SPD + Z + BVP + [+ ddp_name +] + DVP ([+ grand_coalition +]%)
-on-arrival: in_grand_coalition = 1; in_popular_front = 0; in_left_front = 0; z_in_government = 1; ddp_in_government = 1; dvp_in_government = 1
+on-arrival: in_grand_coalition = 1; in_popular_front = 0; in_left_front = 0; z_in_government = 1; ddp_in_government = 1; dvp_in_government = 1; bvp_in_government = 1
 go-to: grand_coalition_spd_lead if (n_elections <= 1 and largest_party == "SPD") or (largest_party == "SPD" and spd_r >= 30) or president = "Braun"; grand_coalition_z_lead if president != "Braun" and ((n_elections > 1 and spd_r < 30) or (n_elections <= 1 and largest_party != "SPD"))
 
 # TODO: if there are enough votes to form a grand coalition, who leads? Does the SPD lead or does Brüning (Z) lead? In reality this depended on Hindenburg's will, basically, which in turn depended on what his camarilla supported.
