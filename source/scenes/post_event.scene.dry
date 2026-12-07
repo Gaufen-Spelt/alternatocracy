@@ -365,6 +365,23 @@ function driftEconomy() {
     if (Q.economic_growth >= 7)  Q.economic_growth -= 0.1;
     if (Q.economic_growth >= 10) Q.economic_growth -= 0.2;
     if (Q.economic_growth >= 12) Q.economic_growth -= 0.3;
+
+    // Works program
+
+    // While the works program is running,
+    // it keeps employing people and building goodwill
+    if (Q.works_program >= 1 && Q.works_program_timer >= 1) {
+        if (Q.economic_growth > 0) {
+            Q.economic_growth -= 0.1;
+        }
+        if (Q.unemployed >= 3) Q.unemployed -= 0.15;
+        if (Q.pro_republic < 60) Q.pro_republic += 0.2;
+        Q.workers_spd += 0.1;
+        Q.workers_nsdap -= 0.1;
+        Q.workers_kpd -= 0.05;
+        // Deficit-funded works run hotter
+        if (Q.budget <= -2 && Q.inflation < 6) Q.inflation += 0.1;
+    }
 }
 
 function applyEducationAndScience() {
@@ -582,7 +599,7 @@ function applyYearlyShifts() {
         Q.sa_strength += (37.5/12) * s;
         Q.sh_strength += (37.5/12) * s;
         Q.old_middle_nsdap += (7.5/12) * s;
-        Q.rural_wp -= (3.75/12) * s;                              
+        Q.rural_other -= (3.75/12) * s;                              
         Q.rural_nsdap += (6.75/12) * s;
 
         if (!Q.works_program) {
@@ -675,6 +692,23 @@ function applyYearlyShifts() {
                 Q.workers_prime_spd -= (4/12) * s;                
             }
         }
+    }
+
+    if (Q.works_program >= 1 && Q.economic_growth >= 2 && Q.unemployed < 12) {
+        var g = Math.min(1.5, 0.5 + 0.1 * (Q.economic_growth - 2) + 0.05 * (12 - Q.unemployed));
+        if (Q.works_program_timer >= 1) g *= 1.25;
+
+        var nerf = function (key, amount) { Q[key] = Math.max(0, (Q[key] || 0) - amount); };
+
+        nerf('unemployed_nsdap',     (4/12)   * g);
+        nerf('workers_youth_nsdap',  (2/12)   * g);
+        nerf('workers_prime_nsdap',  (1.5/12) * g);
+        nerf('old_middle_nsdap',     (3/12)   * g);
+        nerf('new_middle_nsdap',     (3/12)   * g);
+        nerf('rural_nsdap',          (3/12)   * g);
+        nerf('catholics_nsdap',      (1/12)   * g);
+        nerf('sa_strength',          (20/12)  * g);
+        nerf('sh_strength',          (20/12)  * g);
     }
 }
 
@@ -1284,6 +1318,8 @@ for (const party of Q.parties) {
     ensureTimer(party + '_government_flavor_action');
 }
  
+ensureTimer('works_program');
+ensureTimer('economic_policy');   
 ensureTimer('leader_event');         
 ensureTimer('leader_event_flavor');   
  

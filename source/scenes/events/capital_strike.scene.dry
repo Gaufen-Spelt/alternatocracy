@@ -104,7 +104,7 @@ The employers' share of the insurance fund has been reduced and benefits curtail
 
 
 @rest
-on-arrival: unemployed += 5; workers_spd*= 0.7; new_middle_spd -= 15; old_middle_spd -= 15; unemployed_spd*=0.7; rural_spd -= 15; pro_republic -= 15; capital_strike_seen = 1; z_relation -= 10; dvp_relation -= 10; workers_nsdap += 8; unemployed_nsdap += 10; new_middle_nsdap += 15; old_middle_nsdap += 15; rural_nsdap += 15; economic_growth -= 4; capital_strike_timer = 24
+on-arrival: unemployed += 3; workers_spd*= 0.85; new_middle_spd *= 0.75; old_middle_spd *= 0.50; unemployed_spd*=0.80; rural_spd *= 0.70; pro_republic -= 15; capital_strike_seen += 1; z_relation -= 8; dvp_relation -= 15;  economic_growth -= 5; capital_strike_timer = 24
 
 = Capital Strike
 

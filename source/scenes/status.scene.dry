@@ -187,6 +187,8 @@ Economic growth: [+ economic_growth +]
 
 Budget: [+ budget +]
 
+[? if works_program_timer > 0 : Our works program is under way, and its benefits will last for [+ works_program_timer +] more turns.[? if works_councils >= 2 : Our works councils help keep the projects running longer. ?] ?]
+
 <hr>
 = SPD
 <hr>
