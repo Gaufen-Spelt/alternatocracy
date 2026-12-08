@@ -993,8 +993,7 @@ function applyEvents() {
     let total_left = (Q.spd_r || 0) + (Q.kpd_r || 0) + (Q.sapd_r || 0) + (Q.ddp_r || 0) + (Q.srpd_r || 0);
 
     if (Q.sh_bans_p >= 1 || 
-        Q.nationalism >= 25 || 
-        Q.hugenberg_momentum >= 450 || 
+        Q.nationalism >= 40 || 
         Q.ideology == "Left" || 
         Q.landvolkbewegung == 1 || 
         total_left >= 40) {
@@ -1004,6 +1003,8 @@ function applyEvents() {
     } else {
         Q.furstenwalde_message = 2;
         Q.stahlhelm_status = 1;
+        Q.sh_strength -= 89;
+        Q.sh_militancy *= 0.75;
         this.achieve('annahmeerklarung');
       } 
     }
