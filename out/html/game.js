@@ -678,6 +678,7 @@ window.renderSidebar = function(sceneId, containerId) {
       attachPortrait(Q.rfb_leader, 'RFB Leadership:', 'spdleader-row', 'spdleader-portrait');
       attachPortrait(Q.sh_leader, 'Stahlhelm Leadership:', 'spdleader-row', 'spdleader-portrait');
       attachPortrait(Q.sa_leader, 'SA Leadership:', 'spdleader-row', 'spdleader-portrait');
+      attachPortrait(Q.jg_leader, 'Jungdo Leadership:', 'spdleader-row', 'spdleader-portrait');
       Array.prototype.forEach.call(qualitiesEl.querySelectorAll('.partyleader-row'), function(row) {
     if (row.querySelector('img.spdleader-portrait')) { return; }
     var parts = row.textContent.split('Leadership:');
