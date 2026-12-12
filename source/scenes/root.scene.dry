@@ -256,7 +256,7 @@ Q.rfb_banned = 0;
 Q.rfb_banned_prussia = 0;
 Q.jg_strength = 10;
 Q.jg_militancy = 0.01;
-Q.jg_leader = Mahraun;
+Q.jg_leader = "Mahraun";
 
 Q.interior_police_strength = 50;
 Q.interior_police_militancy = 1;
