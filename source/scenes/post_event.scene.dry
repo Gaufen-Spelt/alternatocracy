@@ -780,7 +780,7 @@ function applyEvents() {
         Q.rural_farmers_dvp -= 0.1;
         Q.rural_farmers_spd -= 0.1;
         Q.rural_farmers_z -= 0.1;
-        Q.rural_farmers_other += 0.1;
+        Q.rural_farmers_other += 0.2;
         Q.rural_farmers_nsdap += 0.1;
     }
 
@@ -791,11 +791,11 @@ function applyEvents() {
         });
 
         Q.dbp_points =
-            (Q.rural_ddp <= 4.5) +
+            (Q.rural_agri_ddp <= 7.5) +
             (Q.landvolkbewegung == 1) +
-            (Q.rural_dnvp <= 46.7) +
+            (Q.rural_farmers_dnvp <= 38) +
             (Q.tariffs < 0) +
-            (Q.pro_republic >= 60);
+            (Q.nationalism >= 53);
 
         Q.dbp_flavor = 0;
 
@@ -1317,14 +1317,6 @@ Q.youth_crisis = (
     (Q.new_middle_consciousness >= 1 || Q.iron_front_formed >= 1 || Q.peoples_party >= 1)
     && Q.young_socialists >= 2
 ) ? 0 : 1;
-
-Q.spd_left           = (Q.ideology == "Left") ? 1 : 0;
-Q.spd_centrist       = (Q.ideology == "Centrist") ? 1 : 0;
-Q.spd_reformist      = (Q.ideology == "Reformist") ? 1 : 0;
-Q.spd_labor          = (Q.ideology == "Labor") ? 1 : 0;
-Q.spd_neorevisionist = (Q.ideology == "Neorevisionist") ? 1 : 0;
-Q.spd_ethical        = (Q.ideology == "Ethical") ? 1 : 0;
-Q.spd_patriot        = (Q.ideology == "Socialpatriot") ? 1 : 0;
 
 // ---- Timer registration ----------------------------------------------------
  
@@ -2659,6 +2651,14 @@ if (Q.centrists_resign)    Q.center_strength = Math.min(Q.center_strength, 10);
 if (Q.reformists_resign)   Q.reformist_strength = Math.min(Q.reformist_strength, 10);
 if (Q.unions_independent)  Q.labor_strength = Math.min(Q.labor_strength, 10);
 if (Q.neorev_split)        Q.neorevisionist_strength = Math.min(Q.neorevisionist_strength, 10);
+
+Q.spd_left           = (Q.ideology == "Left") ? 1 : 0;
+Q.spd_centrist       = (Q.ideology == "Centrist") ? 1 : 0;
+Q.spd_reformist      = (Q.ideology == "Reformist") ? 1 : 0;
+Q.spd_labor          = (Q.ideology == "Labor") ? 1 : 0;
+Q.spd_neorevisionist = (Q.ideology == "Neorevisionist") ? 1 : 0;
+Q.spd_ethical        = (Q.ideology == "Ethical") ? 1 : 0;
+Q.spd_patriot        = (Q.ideology == "Socialpatriot") ? 1 : 0;
 
 
 // ============================================================================

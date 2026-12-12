@@ -24,7 +24,8 @@ window.partyColors = {
   'RFB': '#D9381E',
   'Reichsbanner': '#008B8B',
   'SA': '#6B4423',
-  'Landvolkbewegung': '#3A3A3A'
+  'Landvolkbewegung': '#3A3A3A',
+  'Jungdo': '#7e7e7e'
 };
 
 // Tooltip content for each party.
